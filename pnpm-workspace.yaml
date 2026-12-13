@@ -1,0 +1,3 @@
+packages:
+  - packages/create-adsk
+verifyDepsBeforeRun: false

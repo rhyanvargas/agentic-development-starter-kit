@@ -1,80 +1,122 @@
-# Publish packages/create-adsk to npm via Trusted Publishing (OIDC).
-# Docs: https://docs.npmjs.com/trusted-publishers/
-#
-# Bootstrap (once, on npmjs.com — package must already exist):
-#   Package settings → Trusted Publisher → GitHub Actions
-#   - Organization or user: rhyanvargas
-#   - Repository: agentic-development-starter-kit
-#   - Workflow filename: publish-create-adsk.yml
-#   - Allowed actions: npm publish
-#
-# Release: bump packages/create-adsk/package.json version, then
-#   ./scripts/tag-create-adsk-release.sh --push
-# Bootstrap placeholder: ./scripts/npm-bootstrap-create-adsk-placeholder.sh
+# Keep this filename in sync with npm's trusted publisher.
 name: publish-create-adsk
-
 on:
   push:
-    tags:
-      - "create-adsk-v*"
+    branches: [main]
+    paths: ['packages/create-adsk/CHANGELOG.md']
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Pack only (skip npm publish)"
+        description: Pack only. For a live retry select the existing create-adsk-vX.Y.Z tag.
         type: boolean
         default: true
 
 permissions:
   contents: read
-  id-token: write # required for npm OIDC trusted publishing
 
 jobs:
-  publish:
+  check:
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      sha: ${{ steps.version.outputs.sha }}
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
-
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
-          registry-url: "https://registry.npmjs.org"
+          node-version: '24'
           package-manager-cache: false
-
-      # Trusted publishing needs npm >= 11.5.1
-      - name: Upgrade npm
-        run: npm install -g npm@latest
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: npm audit (high+)
-        run: npm audit --audit-level=high
-
-      - name: Build
-        run: npm run build -w create-adsk
-
-      - name: Test
-        run: npm test -w create-adsk
-
-      - name: Verify tag matches package version
-        if: startsWith(github.ref, 'refs/tags/create-adsk-v')
-        run: |
-          tag_version="${GITHUB_REF_NAME#create-adsk-v}"
-          pkg_version="$(node -p "require('./packages/create-adsk/package.json').version")"
-          if [ "$tag_version" != "$pkg_version" ]; then
-            echo "Tag version ($tag_version) != package.json version ($pkg_version)" >&2
-            exit 1
-          fi
-
-      - name: Pack (dry-run)
-        if: github.event_name == 'workflow_dispatch' && inputs.dry_run == true
-        run: npm pack -w create-adsk
-
-      - name: Publish to npm
-        if: >-
-          startsWith(github.ref, 'refs/tags/create-adsk-v') ||
-          (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
+      - id: version
         env:
-          NPM_CONFIG_PROVENANCE: "true"
-        run: npm publish -w create-adsk --access public
+          GH_TOKEN: ${{ github.token }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          version=$(node -p "require('./packages/create-adsk/package.json').version")
+          tag="create-adsk-v$version"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            branch=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+              --jq '.[] | select(.merged_at and .base.ref == "main" and .head.repo.full_name == .base.repo.full_name and .merge_commit_sha == "'$GITHUB_SHA'") | .head.ref')
+            node scripts/release.mjs validate "$branch"
+          elif [[ "$DRY" != true ]]; then
+            [[ "$GITHUB_REF" == "refs/tags/$tag" ]]
+          fi
+          if [[ "$DRY" != true ]]; then
+            git merge-base --is-ancestor HEAD origin/main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run typecheck -w create-adsk
+          npm run build -w create-adsk
+          npm test -w create-adsk
+          node --test tests/*.test.mjs
+          npm pack -w create-adsk
+  publish:
+    needs: check
+    if: github.event_name == 'push' || inputs.dry_run == false
+    concurrency: create-adsk-npm
+    permissions:
+      contents: write
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check registry and tag the tested commit
+        id: registry
+        run: |
+          version="${TAG#create-adsk-v}"
+          npm view create-adsk versions --json > "$RUNNER_TEMP/versions.json"
+          node --input-type=module - "$RUNNER_TEMP/versions.json" "$version" "$(npm view create-adsk@latest version)" >> "$GITHUB_OUTPUT" <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { bump } from './scripts/release.mjs'
+          const [path, version, latest] = process.argv.slice(2)
+          const versions = JSON.parse(readFileSync(path, 'utf8'))
+          if (!Array.isArray(versions)) throw Error('Invalid npm response')
+          const exists = versions.includes(version)
+          if (!exists && !['patch','minor','major'].some(level => bump(latest, level) === version)) {
+            throw Error('Check npm latest before releasing this version')
+          }
+          console.log('exists=' + exists)
+          JS
+          if git rev-parse --verify "refs/tags/$TAG" >/dev/null 2>&1; then
+            [[ "$(git rev-list -1 "$TAG")" == "$(git rev-parse HEAD)" ]]
+          else
+            [[ "$GITHUB_EVENT_NAME" == push ]]
+            git tag "$TAG" HEAD
+            git push origin "refs/tags/$TAG"
+          fi
+      - name: Publish with npm trusted publishing
+        if: steps.registry.outputs.exists == 'false'
+        run: |
+          npm install -g npm@11
+          npm ci
+          npm publish -w create-adsk --access public --provenance
+      - name: Verify published version and source
+        run: |
+          for attempt in {1..6}; do
+            if [[ "$(npm view "create-adsk@${TAG#create-adsk-v}" gitHead --prefer-online)" == "$(git rev-parse HEAD)" ]]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
