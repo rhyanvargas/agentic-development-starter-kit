@@ -1,10 +1,6 @@
-# Product value loop (recommended workflow)
+# Product discovery
 
-How to use **recommended upstream product skills** with ADSK’s first-party execution spine so teams discover real customer problems, research the market, prioritize honestly, plan outcomes, then ship with specs — and repeat.
-
-These skills are **not** first-party ADSK packages. They are pinned recommendations in [`recommended-skills.json`](../recommended-skills.json). Install them into your app’s `.agents/skills/` after trust review (or select the **`product-value-loop`** pack in `npx create-adsk`). Do not vendor their trees into this kit’s `skills/` package source. Pack model: [product/profiles-and-packs.md](product/profiles-and-packs.md).
-
----
+Use the `product-value-loop` pack to decide which customer problem to solve. Collect evidence, compare alternatives and choose a measurable outcome before drafting an engineering spec. Review the [third-party sources](../recommended-skills.json) before adoption.
 
 ## The loop
 
@@ -75,76 +71,15 @@ Only after discovery evidence is strong enough to invest:
 
 ## Install
 
-| Scope | Where skills land | When to use |
-|-------|-------------------|-------------|
-| **Project-local** (recommended for teams) | `<app>/.agents/skills/` | Share with the repo; commit after trust review |
-| **Global** (`-g`) | `~/.agents/skills/` | Personal use across all projects |
+For a new project, select `product-value-loop` during [profile installation](using-adsk.md#1-install-a-profile). For an existing ADSK project, preview the addition from your app root.
 
-Do **not** install these into the ADSK kit repo’s discovery tree for commit — kit `.agents/skills/` stays first-party symlinks only. Install in your **app**, or use `-g` for yourself.
-
-### Project-local (app root)
-
-```bash
-# Discover / prioritize (wondelai)
-npx skills add wondelai/skills \
-  --skill inspired-product \
-  --skill mom-test \
-  --skill continuous-discovery \
-  --skill jobs-to-be-done \
-  -y
-
-# Plan (deanpeters)
-npx skills add deanpeters/product-manager-skills \
-  --skill product-strategy-session \
-  --skill roadmap-planning \
-  --skill prioritization-advisor \
-  -y
-
-# Research (Anthropic)
-npx skills add anthropics/knowledge-work-plugins \
-  --skill competitive-intelligence \
-  -y
+```sh
+npx create-adsk@latest update --packs product-value-loop --dry-run
+npx create-adsk@latest update --packs product-value-loop
+npx create-adsk@latest status
 ```
 
-### Global (all your projects)
-
-Same packs with `-g`:
-
-```bash
-npx skills add wondelai/skills \
-  --skill inspired-product \
-  --skill mom-test \
-  --skill continuous-discovery \
-  --skill jobs-to-be-done \
-  -g -y
-
-npx skills add deanpeters/product-manager-skills \
-  --skill product-strategy-session \
-  --skill roadmap-planning \
-  --skill prioritization-advisor \
-  -g -y
-
-npx skills add anthropics/knowledge-work-plugins \
-  --skill competitive-intelligence \
-  -g -y
-```
-
-Also install ADSK first-party skills if you have not already:
-
-```bash
-npx skills add rhyanvargas/agentic-development-starter-kit      # project
-npx skills add rhyanvargas/agentic-development-starter-kit -g   # global
-```
-
-Optional engineering habits: Superpowers pack in [`recommended-skills.json`](../recommended-skills.json).
-
-Restore from lockfile after clone (**in your app**, when you committed `skills-lock.json` there — not in the ADSK kit repo):
-
-```bash
-npx skills experimental_install
-```
-
----
+Review [upstream sources and exclusions](../recommended-skills.json) and the resulting diff before committing.
 
 ## Skill reference
 

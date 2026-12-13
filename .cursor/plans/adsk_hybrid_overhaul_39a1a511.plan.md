@@ -61,8 +61,8 @@ Source: [home](https://agentskills.io/home), [quickstart](https://agentskills.io
 
 **Deliverable docs:**
 
-- [`docs/skill-authoring.md`](docs/skill-authoring.md) — condensed best practices + links to agentskills.io
-- [`docs/evaluating-skills.md`](docs/evaluating-skills.md) — how to run/grade ADSK evals
+- [`docs/skill-authoring.md`](../../docs/skill-authoring.md) — condensed best practices + links to agentskills.io
+- [`docs/evaluating-skills.md`](../../docs/evaluating-skills.md) — how to run/grade ADSK evals
 - Per first-party skill: `evals/evals.json` + seed fixtures where useful
 
 ---
@@ -75,7 +75,7 @@ Scoring: 1–5 per goal axis (higher = better). Axes: Minimal/clear, Expandable 
 
 | Axis                   | Score | Notes                                                                                                                                                                         |
 | ---------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Minimal/clear          | 3     | Lean `SKILL.md` index is good; empty [`brownfield-workflow.md`](skills/spec-driven-workflow/references/brownfield-workflow.md); Cursor commands still duplicate skill content |
+| Minimal/clear          | 3     | Lean `SKILL.md` index is good; empty [`brownfield-workflow.md`](../../skills/spec-driven-workflow/references/brownfield-workflow.md); Cursor commands still duplicate skill content |
 | Expandable kit         | 4     | Strong SDD spine + commands                                                                                                                                                   |
 | Portable               | 4     | Valid `SKILL.md`; Cursor-command coupling in body weakens non-Cursor use                                                                                                      |
 | Maintainable           | 3     | Mid-migration to `skills/` + symlinks; duplication with commands                                                                                                              |
@@ -93,7 +93,7 @@ Scoring: 1–5 per goal axis (higher = better). Axes: Minimal/clear, Expandable 
 | Minimal/clear          | 4     | Short, decision-first — good                                                                            |
 | Expandable kit         | 3     | Deploy/strategy only                                                                                    |
 | Portable               | 3     | Body points at Cursor command template; no `references/`                                                |
-| Maintainable           | 2     | Depth lives in command, not skill (violates [cursor-artifacts](.cursor/rules/cursor-artifacts/RULE.md)) |
+| Maintainable           | 2     | Depth lives in command, not skill (violates [cursor-artifacts](../../.cursor/rules/cursor-artifacts/RULE.md)) |
 | Non-disruptive updates | 2     | Same as above                                                                                           |
 | Evaluable              | 1     | No evals                                                                                                |
 | OSS-ready              | 2     | Same                                                                                                    |
@@ -156,9 +156,9 @@ flowchart TB
 
 ### Recommended manifest (new)
 
-- Add [`recommended-skills.json`](recommended-skills.json) (or `docs/recommended-skills.md` + machine-readable JSON):
+- Add [`recommended-skills.json`](../../recommended-skills.json) (or `docs/recommended-skills.md` + machine-readable JSON):
   - `source`, `skill` names, `license`, `trust_notes`, `lifecycle_role`, `install` command, optional **pin** (git tag/commit or skills CLI version when available)
-- Add [`docs/lifecycle-coverage.md`](docs/lifecycle-coverage.md) mapping stages → first-party vs recommended:
+- Add [`docs/lifecycle-coverage.md`](../../docs/lifecycle-coverage.md) mapping stages → first-party vs recommended:
 
 | Stage              | Coverage                                                                                                       |
 | ------------------ | -------------------------------------------------------------------------------------------------------------- |
@@ -174,8 +174,8 @@ flowchart TB
 
 ### Cursor layer cleanup
 
-- Thin [`.cursor/commands/*`](.cursor/commands/) to invoke/reference skills (per existing artifact rule)
-- Keep rules as quality gates only ([testing](.cursor/rules/testing/RULE.md), [project-cmds](.cursor/rules/project-cmds/RULE.md))
+- Thin [`.cursor/commands/*`](../../.cursor/commands/) to invoke/reference skills (per existing artifact rule)
+- Keep rules as quality gates only ([testing](../../.cursor/rules/testing/RULE.md), [project-cmds](../../.cursor/rules/project-cmds/RULE.md))
 - Preserve symlink model: `.cursor/skills/<name>` → `../../skills/<name>`
 
 ### Explicit non-goals for this pass
@@ -190,7 +190,7 @@ flowchart TB
 
 ### Rebrand
 
-- Root [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), [`.cursor/README.md`](.cursor/README.md), skill getting-started refs → **The Agentic Development Starter Kit (ADSK)**
+- Root [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), [`.cursor/README.md`](../../.cursor/README.md), skill getting-started refs → **The Agentic Development Starter Kit (ADSK)**
 - Replace placeholders (`rhyan-cursor-docs`, `your-org/cursor-spec-driven-starter`) with `owner/agentic-development-starter-kit`
 - **GitHub rename** (manual step for you): Settings → Rename repository → `agentic-development-starter-kit`; update remote URL locally
 
@@ -246,7 +246,7 @@ Also add trigger-eval query sets under `evals/trigger/` for first-party descript
 
 ## Key files to change
 
-- [`README.md`](README.md), [`AGENTS.md`](AGENTS.md), [`.cursor/README.md`](.cursor/README.md)
-- [`skills/spec-driven-workflow/**`](skills/spec-driven-workflow/), [`skills/devops-strategy-facilitator/**`](skills/devops-strategy-facilitator/)
-- [`.cursor/commands/*.md`](.cursor/commands/), [`.cursor/rules/**`](.cursor/rules/)
+- [`README.md`](../../README.md), [`AGENTS.md`](../../AGENTS.md), [`.cursor/README.md`](../../.cursor/README.md)
+- [`skills/spec-driven-workflow/**`](../../skills/spec-driven-workflow/), [`skills/devops-strategy-facilitator/**`](../../skills/devops-strategy-facilitator/)
+- [`.cursor/commands/*.md`](../../.cursor/commands/), [`.cursor/rules/**`](../../.cursor/rules/)
 - New: `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `recommended-skills.json`, `docs/*`, `skills/*/evals/`
