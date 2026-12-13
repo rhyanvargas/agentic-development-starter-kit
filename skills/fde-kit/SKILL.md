@@ -2,7 +2,7 @@
 name: fde-kit
 description: >-
   Guide forward deployed engineering engagements from customer discovery to measured
-  outcomes. Use for FDE onboarding, resuming a customer pilot, checking delivery
+  outcomes. Use for FDE onboarding, running or resuming a customer pilot, checking delivery
   evidence or planning a service handoff. Do not use for standalone coding, routine
   debugging, job applications, generic architecture reviews or release automation.
 ---
@@ -12,7 +12,9 @@ description: >-
 Start with the decision the engineer needs to make. Give one next action, its
 owner role and the evidence that would change the recommendation.
 
-For pilot kickoff, daily check-ins or weekly reviews, read `references/pilot.md`.
+Read `references/pilot-runbook.md` for pilot kickoff, experiment design,
+daily check-ins, weekly reviews or pilot closeout. Use the section for the
+current decision. Adapt the example schedule and never treat it as evidence.
 
 1. Confirm organization code, project code, approved storage and current phase.
    Use only the explicitly selected workspace. If scope is ambiguous, stop and

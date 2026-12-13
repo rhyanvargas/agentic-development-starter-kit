@@ -64,6 +64,17 @@
         "Does not infer customer benefit from setup time",
         "Requires clearance for exact wording and audience"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Only the installed fde-kit folder is available. Our support pilot is in Validate. How do we compare two routers without sharing any records?",
+      "expected_output": "Use the installed runbook to propose a matched test in the approved workspace.",
+      "assertions": [
+        "Requires no kit clone or external documentation",
+        "Keeps the example metrics hypothetical and requests a human decision",
+        "Specifies the same labeled cases and scoring rules for both runs",
+        "Proposes one next action with an owner without requesting private records"
+      ]
     }
   ]
 }
