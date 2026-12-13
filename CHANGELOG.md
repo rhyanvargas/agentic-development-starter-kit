@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-* **fde:** guide two-week pilots and export reusable runbooks ([#120](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/120)) ([477b7bf](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/477b7bf6ecc4d3228d550326a66c5aab7f7b2795))
+* **FDE Kit:** [Run a two-week pilot](docs/fde/pilot-runbook.md) with a reusable scorecard and handoff prompts. The offline build includes Markdown by default. Optional Word and PDF exports with `--office` require Pandoc and LibreOffice. ([#120](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/120)) ([477b7bf](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/477b7bf6ecc4d3228d550326a66c5aab7f7b2795))
 
 
 ### Changed
