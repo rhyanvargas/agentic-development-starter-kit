@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.16.0...v0.17.0) (2026-12-13)
+
+
+### Added
+
+* **create-adsk:** add opt-in FDE delivery kit and additive pack updates ([#109](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/109)) ([b06091d](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/b06091d86b1a6435cb9d0235ad68825ff2785690))
+
 ## [0.16.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.15.1...v0.16.0) (2026-11-25)
 
 
