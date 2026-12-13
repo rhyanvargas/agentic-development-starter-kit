@@ -1,6 +1,6 @@
 # Use ADSK in an application
 
-Run commands from the application root on a clean branch with Node.js 20+, npm and Git. If you maintain the kit source, use the [kit sync guide](upgrading.md).
+Run commands from the application root on a clean branch with Node.js 22.12.0+, npm and Git. If you maintain the kit source, use the [kit sync guide](upgrading.md).
 
 ## 1. Install a profile
 

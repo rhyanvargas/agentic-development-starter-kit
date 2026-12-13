@@ -1,6 +1,6 @@
 # create-adsk
 
-Install the Agentic Development Starter Kit in an existing project. Use Node.js 20+, npm and Git. Run from the app root on a clean branch.
+Install the Agentic Development Starter Kit in an existing project. Use Node.js 22.12.0+, npm and Git. Run from the app root on a clean branch.
 
 ```sh
 npx create-adsk@latest

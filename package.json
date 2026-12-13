@@ -19,6 +19,6 @@
     "release:major": "node scripts/release.mjs major"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   }
 }

@@ -7,7 +7,7 @@ Give your coding agent a repeatable way to turn a feature request into a spec, a
 
 ## Start in an existing project
 
-From your application root, with Node.js 20+, npm and Git installed, run the installer on a clean branch.
+From your application root, with Node.js 22.12.0+, npm and Git installed, run the installer on a clean branch.
 
 ```sh
 npx create-adsk@latest

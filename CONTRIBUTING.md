@@ -1,6 +1,8 @@
 # Contributing to ADSK
 
-Thanks for helping improve **The Agentic Development Starter Kit (ADSK)**.
+Use Node.js 24 and run `npm ci` from the repository root. With nvm, run `nvm use` first. The packaged CLI supports Node.js 22.12.0 and later because Commander 15 requires that minimum.
+
+Keep major development dependency updates in separate PRs. Review the lockfile delta and [Socket policy](SECURITY.md#socket-policy-this-repo) before merging.
 
 ## Principles
 
