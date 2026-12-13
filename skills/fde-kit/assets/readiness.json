@@ -1,0 +1,429 @@
+[
+  {
+    "id": "G-01",
+    "area": "Evaluation",
+    "practice": "Versioned golden evaluation set: real user questions with expected answers and source documents, expanded with failures and adversarial cases",
+    "severity": "High",
+    "control": "RDY-01"
+  },
+  {
+    "id": "G-02",
+    "area": "Evaluation",
+    "practice": "Automated offline evaluation (LLM-as-judge plus metrics) run on every release and used as a CI/CD gate that fails the build below threshold",
+    "severity": "High",
+    "control": "RDY-01"
+  },
+  {
+    "id": "G-03",
+    "area": "Evaluation",
+    "practice": "Multi-layered testing: unit, integration, end-to-end, including failure of dependent components and orchestration/handoff scenarios",
+    "severity": "High",
+    "control": "RDY-01"
+  },
+  {
+    "id": "G-04",
+    "area": "Evaluation",
+    "practice": "Online and human-in-the-loop evaluation with test users and subject-matter-expert validation / business approval workflow",
+    "severity": "High",
+    "control": "RDY-02"
+  },
+  {
+    "id": "G-05",
+    "area": "Evaluation",
+    "practice": "Predefined, measurable go/no-go exit criteria approved before the production decision (see Exit Criteria tab)",
+    "severity": "High",
+    "control": "RDY-01"
+  },
+  {
+    "id": "G-06",
+    "area": "Guardrails & red teaming",
+    "practice": "Input guardrails: prompt-injection detection, PII detection, denied-topic filtering",
+    "severity": "High",
+    "control": "RDY-03"
+  },
+  {
+    "id": "G-07",
+    "area": "Guardrails & red teaming",
+    "practice": "Output guardrails: harmful-content filtering, contextual grounding check against retrieved sources, PII masking, hallucination-propagation monitoring",
+    "severity": "High",
+    "control": "RDY-03"
+  },
+  {
+    "id": "G-08",
+    "area": "Guardrails & red teaming",
+    "practice": "Per-agent scope boundaries and alignment controls (bounded autonomy) that hold regardless of user input",
+    "severity": "High",
+    "control": "RDY-05"
+  },
+  {
+    "id": "G-09",
+    "area": "Guardrails & red teaming",
+    "practice": "Systematic red teaming against OWASP LLM Top 10, including indirect injection via retrieved documents and multi-agent attack simulation; vulnerability scanning and pen testing",
+    "severity": "High",
+    "control": "RDY-04"
+  },
+  {
+    "id": "G-10",
+    "area": "Guardrails & red teaming",
+    "practice": "Human-in-the-loop / tiered oversight and approval for high-impact or irreversible agent actions",
+    "severity": "High",
+    "control": "RDY-05"
+  },
+  {
+    "id": "G-11",
+    "area": "Security & identity",
+    "practice": "Strong authentication for users and for agent identities",
+    "severity": "High",
+    "control": "RDY-06"
+  },
+  {
+    "id": "G-12",
+    "area": "Security & identity",
+    "practice": "Separate agent and human-user permissions; least privilege with dynamic boundaries",
+    "severity": "High",
+    "control": "RDY-06"
+  },
+  {
+    "id": "G-13",
+    "area": "Security & identity",
+    "practice": "Regular permission audits and access reviews",
+    "severity": "Med",
+    "control": "RDY-06"
+  },
+  {
+    "id": "G-14",
+    "area": "Security & identity",
+    "practice": "Memory/session isolation and integrity; sanitize inputs to memory and shared state",
+    "severity": "High",
+    "control": "RDY-08"
+  },
+  {
+    "id": "G-15",
+    "area": "Security & identity",
+    "practice": "Secure inter-agent communication and explicit trust boundaries between agents",
+    "severity": "High",
+    "control": "RDY-08"
+  },
+  {
+    "id": "G-16",
+    "area": "Security & identity",
+    "practice": "Runtime threat detection, rogue-agent detection and containment, zero-trust / immutable-infrastructure patterns",
+    "severity": "High",
+    "control": "RDY-08"
+  },
+  {
+    "id": "G-17",
+    "area": "Agent permissions/tools",
+    "practice": "Policy-based tool authorization (which agent may call which tool, with what scope)",
+    "severity": "High",
+    "control": "RDY-07"
+  },
+  {
+    "id": "G-18",
+    "area": "Agent permissions/tools",
+    "practice": "Validate tool inputs and outputs",
+    "severity": "High",
+    "control": "RDY-07"
+  },
+  {
+    "id": "G-19",
+    "area": "Agent permissions/tools",
+    "practice": "Approved tool registry with security assessments, standard protocols (MCP/A2A), and fallback handling for tool failures",
+    "severity": "Med",
+    "control": "RDY-07"
+  },
+  {
+    "id": "G-20",
+    "area": "Observability & tracing",
+    "practice": "End-to-end tracing and telemetry across agent steps, tool calls and model calls",
+    "severity": "High",
+    "control": "RDY-09"
+  },
+  {
+    "id": "G-21",
+    "area": "Observability & tracing",
+    "practice": "Structured logging, audit trail and decision-artifact storage sufficient to reconstruct any conversation",
+    "severity": "High",
+    "control": "RDY-09"
+  },
+  {
+    "id": "G-22",
+    "area": "Observability & tracing",
+    "practice": "KPIs, workflow dashboards, alerts and behavioral anomaly detection",
+    "severity": "Med",
+    "control": "RDY-09"
+  },
+  {
+    "id": "G-23",
+    "area": "Feedback loop",
+    "practice": "Feedback collection (explicit thumbs/comments and implicit signals), analysis, and a triaged improvement backlog that closes the loop",
+    "severity": "Med",
+    "control": "RDY-10"
+  },
+  {
+    "id": "G-24",
+    "area": "Feedback loop",
+    "practice": "Production drift detection (model, retrieval data, user behavior) with ongoing quality re-evaluation",
+    "severity": "Med",
+    "control": "RDY-10"
+  },
+  {
+    "id": "G-25",
+    "area": "Deployment & rollback",
+    "practice": "Automated CI/CD pipeline with unit-test, evaluation and security-scan gates",
+    "severity": "High",
+    "control": "RDY-11"
+  },
+  {
+    "id": "G-26",
+    "area": "Deployment & rollback",
+    "practice": "Full-stack versioning (code, prompts, model config, eval dataset tied to a commit) and configuration drift detection",
+    "severity": "High",
+    "control": "RDY-11"
+  },
+  {
+    "id": "G-27",
+    "area": "Deployment & rollback",
+    "practice": "Tested rollback to a previous agent behavior version, with defined rollback trigger thresholds",
+    "severity": "High",
+    "control": "RDY-11"
+  },
+  {
+    "id": "G-28",
+    "area": "Deployment & rollback",
+    "practice": "Staged / phased rollout to widening user groups after staging",
+    "severity": "Med",
+    "control": "RDY-11"
+  },
+  {
+    "id": "G-29",
+    "area": "Deployment & rollback",
+    "practice": "Scaling policies, capacity planning and load testing for expected production scale (beyond the current test/pilot user group)",
+    "severity": "Med",
+    "control": "RDY-12"
+  },
+  {
+    "id": "G-30",
+    "area": "Performance",
+    "practice": "Performance success criteria (including p95 latency) and end-to-end latency profiling",
+    "severity": "High",
+    "control": "RDY-12"
+  },
+  {
+    "id": "G-31",
+    "area": "Performance",
+    "practice": "Task-appropriate model selection and streaming / time-to-first-token optimization",
+    "severity": "Med",
+    "control": "RDY-12"
+  },
+  {
+    "id": "G-32",
+    "area": "Performance",
+    "practice": "Efficient multi-agent orchestration and delegation patterns",
+    "severity": "Med",
+    "control": "RDY-12"
+  },
+  {
+    "id": "G-33",
+    "area": "Cost/FinOps",
+    "practice": "Cost per conversation tracking and attribution across agents and tool calls; tiered model selection and caching",
+    "severity": "Med",
+    "control": "RDY-13"
+  },
+  {
+    "id": "G-34",
+    "area": "Cost/FinOps",
+    "practice": "Automated cost controls (budgets, cutoffs) and cost-anomaly alerts",
+    "severity": "High",
+    "control": "RDY-13"
+  },
+  {
+    "id": "G-35",
+    "area": "Data freshness/RAG",
+    "practice": "Ground answers in real sources and show citations",
+    "severity": "High",
+    "control": "RDY-14"
+  },
+  {
+    "id": "G-36",
+    "area": "Data freshness/RAG",
+    "practice": "RAG pipeline quality and freshness: ingestion/refresh schedule, source-of-truth ownership, retrieval precision and latency",
+    "severity": "High",
+    "control": "RDY-14"
+  },
+  {
+    "id": "G-37",
+    "area": "Resilience",
+    "practice": "Automatic recovery from agent execution failures; staged workflows with checkpoint/incremental recovery; fault-tolerant state",
+    "severity": "High",
+    "control": "RDY-15"
+  },
+  {
+    "id": "G-38",
+    "area": "Resilience",
+    "practice": "Fallbacks and graceful degradation when the model, retrieval or a dependency is unavailable; idempotent task execution",
+    "severity": "High",
+    "control": "RDY-15"
+  },
+  {
+    "id": "G-39",
+    "area": "Resilience",
+    "practice": "Break-glass operational runbooks and outage/vendor-disruption response",
+    "severity": "High",
+    "control": "RDY-15"
+  },
+  {
+    "id": "G-40",
+    "area": "Resilience",
+    "practice": "Ability to safely disable GenAI features without disrupting other functions (capability toggle / kill switch)",
+    "severity": "Med",
+    "control": "RDY-15"
+  },
+  {
+    "id": "G-41",
+    "area": "Governance/audit",
+    "practice": "Privacy / data-protection impact assessment completed where required (for example a privacy threshold assessment plus privacy impact assessment, a data protection impact assessment, or your organization's equivalent)",
+    "severity": "High",
+    "control": "RDY-16"
+  },
+  {
+    "id": "G-42",
+    "area": "Governance/audit",
+    "practice": "Applicable AI / GenAI risk assessment completed (a regulator's form, an internal AI policy assessment, a customer questionnaire, or a framework-based assessment such as NIST AI RMF): risks and safeguards documented, and unresolved gaps tracked in a risk register / plan of action",
+    "severity": "High",
+    "control": "RDY-17"
+  },
+  {
+    "id": "G-43",
+    "area": "Governance/audit",
+    "practice": "Model card and maintained specifications for the agents and system (purpose, data sources, limitations)",
+    "severity": "High",
+    "control": "RDY-18"
+  },
+  {
+    "id": "G-44",
+    "area": "Governance/audit",
+    "practice": "Agent roles, responsibilities, success criteria and named SME/business ownership for the lifecycle",
+    "severity": "High",
+    "control": "RDY-18"
+  },
+  {
+    "id": "G-45",
+    "area": "Governance/audit",
+    "practice": "Operational knowledge management and change management; decommission unused agents",
+    "severity": "Low",
+    "control": "RDY-18"
+  },
+  {
+    "id": "G-46",
+    "area": "Agent failure modes",
+    "practice": "Memory staleness and consistency: stored memory is refreshed, versioned or expired, and agents do not act on out-of-date or conflicting memory",
+    "severity": "Med",
+    "control": "RDY-19"
+  },
+  {
+    "id": "G-47",
+    "area": "Agent failure modes",
+    "practice": "Runaway loops and unbounded steps: hard limits on steps, time and cost per run, with a safe stop and an alert when a limit is hit",
+    "severity": "High",
+    "control": "RDY-19"
+  },
+  {
+    "id": "G-48",
+    "area": "Agent failure modes",
+    "practice": "Tool misuse: agents call tools only within their allowed scope; wrong or repeated calls are detected, blocked and logged",
+    "severity": "High",
+    "control": "RDY-19"
+  },
+  {
+    "id": "G-49",
+    "area": "Agent failure modes",
+    "practice": "Human-review overhead: the review load on people is measured and sized so oversight stays real and people do not just approve without checking",
+    "severity": "Med",
+    "control": "RDY-19"
+  },
+  {
+    "id": "G-50",
+    "area": "Agent failure modes",
+    "practice": "Missing evaluation (eval) metric: every agent task and tool path has at least one eval metric; gaps are listed and owned",
+    "severity": "Med",
+    "control": "RDY-19"
+  },
+  {
+    "id": "G-51",
+    "area": "Privacy",
+    "practice": "PII data map: each personal-data field with its purpose, storage, processors and retention (Charter 1.8)",
+    "severity": "High",
+    "control": "RDY-20"
+  },
+  {
+    "id": "G-52",
+    "area": "Privacy",
+    "practice": "Privacy acceptance tests pass: no PII in logs, redaction active, audit events linked by trace ID",
+    "severity": "High",
+    "control": "RDY-20"
+  },
+  {
+    "id": "G-53",
+    "area": "Supply chain & build security",
+    "practice": "Dependency scanning for known vulnerabilities, with a policy that sets how soon each must be fixed",
+    "severity": "High",
+    "control": "RDY-21"
+  },
+  {
+    "id": "G-54",
+    "area": "Supply chain & build security",
+    "practice": "Static and dynamic application security testing (SAST / DAST) in the pipeline",
+    "severity": "Med",
+    "control": "RDY-21"
+  },
+  {
+    "id": "G-55",
+    "area": "Supply chain & build security",
+    "practice": "Secret scanning on the repository and pipeline; no secrets in code, prompts or logs",
+    "severity": "High",
+    "control": "RDY-21"
+  },
+  {
+    "id": "G-56",
+    "area": "Supply chain & build security",
+    "practice": "Software bill of materials (SBOM) generated per release, including model and library versions",
+    "severity": "Med",
+    "control": "RDY-21"
+  },
+  {
+    "id": "G-57",
+    "area": "Supply chain & build security",
+    "practice": "Debug modes, verbose errors and test endpoints are off in production",
+    "severity": "High",
+    "control": "RDY-21"
+  },
+  {
+    "id": "G-58",
+    "area": "Safe change & rollout",
+    "practice": "Characterization or regression tests lock in current behavior before a change; for GenAI, the eval set is re-run",
+    "severity": "High",
+    "control": "RDY-22"
+  },
+  {
+    "id": "G-59",
+    "area": "Safe change & rollout",
+    "practice": "Consumer-driven contract checks block changes that break what calling teams depend on",
+    "severity": "Med",
+    "control": "RDY-22"
+  },
+  {
+    "id": "G-60",
+    "area": "Safe change & rollout",
+    "practice": "Feature flags (on/off switches) let you ship code without turning it on for users; a named kill switch exists.",
+    "severity": "High",
+    "control": "RDY-22"
+  },
+  {
+    "id": "G-61",
+    "area": "Safe change & rollout",
+    "practice": "Canary (new version) vs control (current version) comparison with written abort thresholds at each rollout stage (proceed / hold / roll back)",
+    "severity": "High",
+    "control": "RDY-22"
+  }
+]

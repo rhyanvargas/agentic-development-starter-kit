@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "framework": "3.0",
+  "schema": 1,
+  "phases": [
+    {"name":"Discover","question":"Who struggles with which task today?","requires":["observedTask","baseline","customerOwner"]},
+    {"name":"Define","question":"What is the smallest change worth testing?","requires":["target","qualityLimit","simplerAlternative","scope"]},
+    {"name":"Build","question":"What working change tests the riskiest assumption?","requires":["implementation","testResult","personalContribution"]},
+    {"name":"Validate","question":"Does the comparison use the same sample and method?","requires":["sampleAndMethod","measuredResult","qualityCheck","readinessReview","rollbackTest"]},
+    {"name":"Deploy","question":"Who authorized the rollout and can restore service?","requires":["releaseApproval","abortThreshold","rolloutResult","recoveryOwner"]},
+    {"name":"Measure","question":"Did the customer confirm the outcome and ownership?","requires":["customerConfirmation","costAndAdoption","operatingOwner","handoffRecord","lesson"]}
+  ]
+}

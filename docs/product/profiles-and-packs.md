@@ -37,7 +37,7 @@ Pack     = which methodology contracts apply?    (consistency domains)
 | `core`        | Spec-driven delivery spine + Cursor commands                                 |
 | `delivery`    | Core + solution architecture + DevOps strategy + release automation          |
 | `maintainer`  | Delivery + skill authoring, README, supply-chain, PR authoring, technical posts + stock rules |
-| `skills-only` | All first-party skills; no `.cursor/` writes                                 |
+| `skills-only` | Base first-party skills (packs separate); no `.cursor/` writes                                 |
 
 Details: [create-adsk.md](create-adsk.md).
 
@@ -49,6 +49,7 @@ After profile choice, `create-adsk` offers a **pack multiselect** (defaults off)
 | --------------------- | --------------------------------------------------- | ------------------------------------------------ |
 | `product-value-loop`  | [product-value-loop.md](../product-value-loop.md)   | wondelai + deanpeters + competitive-intelligence |
 | `engineering-methods` | [engineering-methods.md](../engineering-methods.md) | Superpowers subset (plans / TDD / debug)         |
+| `fde` | [fde.md](../fde.md) | First-party fde-kit for customer delivery |
 
 Flags: `--packs <ids>` · `--with-optional-packs` (all). Config `optionalPacks` stores **pack ids**.
 

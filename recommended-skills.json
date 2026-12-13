@@ -98,6 +98,18 @@
   ],
   "optional": [
     {
+      "id": "fde-kit",
+      "source": "rhyanvargas/agentic-development-starter-kit",
+      "license": "Apache-2.0",
+      "lifecycle_roles": ["discover", "deliver", "measure"],
+      "skills": ["fde-kit"],
+      "trust_notes": "First-party optional workflow. Keep customer state outside managed files.",
+      "install": "npx skills add rhyanvargas/agentic-development-starter-kit --skill fde-kit -y",
+      "install_global": "npx skills add rhyanvargas/agentic-development-starter-kit --skill fde-kit -g -y",
+      "disposition": "optional",
+      "docs": "docs/fde.md"
+    },
+    {
       "id": "engineering-methods",
       "source": "obra/superpowers",
       "license": "See upstream repository",

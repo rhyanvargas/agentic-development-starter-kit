@@ -133,3 +133,19 @@ describe("init integration", () => {
 		expect(existsSync(join(app, ".cursor", "commands"))).toBe(false);
 	});
 });
+
+it("checks first-party pack drift only for an opted-in project", async () => {
+	const { runStatus } = await import("../src/status.js");
+	const { rmSync } = await import("node:fs");
+	const target = makeTempApp();
+	const calls: string[][] = [];
+	await runInit({
+		target, profile: "skills-only", yes: true, dryRun: false, scope: "project",
+		forceRules: false, withOptionalPacks: false, packsFlag: "fde",
+		snapshotRoot: snapshotRoot(), run: fakeSkillsRunner(calls),
+	});
+	expect(readConfig(target)?.optionalPacks).toEqual(["fde"]);
+	expect(runStatus({ target }).drift).toEqual([]);
+	rmSync(join(target, ".agents", "skills", "fde-kit", "SKILL.md"));
+	expect(runStatus({ target }).drift).toEqual([expect.stringContaining("fde-kit")]);
+});

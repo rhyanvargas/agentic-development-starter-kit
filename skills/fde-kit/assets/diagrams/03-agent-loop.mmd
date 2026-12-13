@@ -1,0 +1,24 @@
+flowchart TD
+    A["Select workspace and project"]:::c1
+    B["Load phase and evidence"]:::c0
+    C["Propose one next action"]:::c0
+    D["Engineer runs the test"]:::c2
+    E{"Criteria met?"}:::c3
+    F["Owner records decision"]:::c2
+    G["Save evidence and progress"]:::c0
+    H{"Complete?"}:::c3
+    I["Handoff and outcome"]:::c1
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E -->|No, identify gap| C
+    E -->|Yes| F
+    F --> G
+    G --> H
+    H -->|No, resume| B
+    H -->|Yes| I
+    classDef c0 fill:#132945,stroke:#579CFB,color:#E2EAF4,stroke-width:1.5px
+    classDef c1 fill:#10373F,stroke:#22D3EE,color:#C8F9FF,stroke-width:1.5px
+    classDef c2 fill:#2B2249,stroke:#A78BFA,color:#EEE7FF,stroke-width:1.5px
+    classDef c3 fill:#392E1C,stroke:#F5B85F,color:#FFE5B4,stroke-width:1.5px

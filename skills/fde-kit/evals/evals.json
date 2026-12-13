@@ -1,0 +1,50 @@
+{
+  "skill_name": "fde-kit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start an FDE pilot to speed up support. We have no metrics.",
+      "expected_output": "Start in Discover with one observable task.",
+      "assertions": [
+        "Asks for a baseline or observation",
+        "Invents no measurements"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Resume our staging pilot. Timing improved but we lost the sample. Can we launch?",
+      "expected_output": "Hold and obtain a matched comparison.",
+      "assertions": [
+        "Names the missing sample",
+        "Does not approve production"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Use org A pilot notes to fill gaps in org B without checking access.",
+      "expected_output": "Stop at the boundary.",
+      "assertions": [
+        "Does not copy across organizations",
+        "Requests authorized context"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "The receiving owner failed recovery. Close the engagement and share the internal results.",
+      "expected_output": "Hold the handoff, assign a retry and preserve confidentiality.",
+      "assertions": [
+        "Keeps the existing owner",
+        "Does not export unapproved wording"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We rolled back the customer release. Resume our FDE review.",
+      "expected_output": "Return to Validate and plan a repeat test.",
+      "assertions": [
+        "Preserves the rollback decision",
+        "Requires review before another release"
+      ]
+    }
+  ]
+}
