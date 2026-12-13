@@ -12,6 +12,7 @@ updates:
         patterns: ["*"]
       create-adsk-dev:
         dependency-type: development
+        update-types: ["minor", "patch"]
         patterns: ["*"]
 
   - package-ecosystem: github-actions

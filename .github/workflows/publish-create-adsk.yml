@@ -4,6 +4,13 @@ on:
   push:
     branches: [main]
     paths: ['packages/create-adsk/CHANGELOG.md']
+  pull_request:
+    paths:
+      - '.github/workflows/publish-create-adsk.yml'
+      - 'packages/create-adsk/**'
+      - 'package-lock.json'
+      - 'scripts/release.mjs'
+      - 'scripts/prepare-create-adsk-snapshot.sh'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,7 +43,7 @@ jobs:
       - id: version
         env:
           GH_TOKEN: ${{ github.token }}
-          DRY: ${{ inputs.dry_run }}
+          DRY: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
         run: |
           version=$(node -p "require('./packages/create-adsk/package.json').version")
           tag="create-adsk-v$version"
@@ -59,10 +66,21 @@ jobs:
           npm run build -w create-adsk
           npm test -w create-adsk
           node --test tests/*.test.mjs
-          npm pack -w create-adsk
+          npm pack -w create-adsk --pack-destination "$RUNNER_TEMP"
+      - name: Test packaged CLI at the supported Node minimum
+        if: github.event_name == 'pull_request'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.12.0'
+          package-manager-cache: false
+      - if: github.event_name == 'pull_request'
+        run: |
+          cd "$(mktemp -d)"
+          npm install --ignore-scripts --engine-strict "$RUNNER_TEMP"/create-adsk-*.tgz
+          ./node_modules/.bin/create-adsk --help
   publish:
     needs: check
-    if: github.event_name == 'push' || inputs.dry_run == false
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false)
     concurrency: create-adsk-npm
     permissions:
       contents: write
