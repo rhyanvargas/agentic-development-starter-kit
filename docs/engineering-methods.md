@@ -1,16 +1,6 @@
-# Engineering methods pack
+# Engineering methods
 
-Optional ADSK **workflow pack**: pin a Superpowers subset and use it **inside** the spec→ship spine — not a second “development” catalog.
-
-**Pack id:** `engineering-methods`  
-**Profiles model:** [product/profiles-and-packs.md](product/profiles-and-packs.md)  
-**Pins:** [`recommended-skills.json`](../recommended-skills.json) (`id`: `engineering-methods`)
-
----
-
-## Job
-
-> When implementing from an ADSK spec/plan, I want TDD, systematic debugging, and granular planning habits enforced — without installing every Superpowers skill or inventing a competing SDD stack.
+Add the `engineering-methods` pack when an approved spec needs a more detailed plan, a failing test or a repeatable debugging process. The pack uses a subset of Superpowers skills within the existing ADSK workflow.
 
 ## Skills in this pack
 
@@ -62,41 +52,15 @@ HITL vs AFK (when background agents are OK): [product/agent-autonomy.md](product
 
 ## Install
 
-### Via create-adsk (recommended)
+For a new project, select `engineering-methods` during [profile installation](using-adsk.md#1-install-a-profile). For an existing ADSK project, preview the addition from your app root.
 
-```bash
-# Interactive: choose profile, then toggle engineering-methods in packs
-npx create-adsk
-
-# Non-interactive
-npx create-adsk --profile core --yes --packs engineering-methods
+```sh
+npx create-adsk@latest update --packs engineering-methods --dry-run
+npx create-adsk@latest update --packs engineering-methods
+npx create-adsk@latest status
 ```
 
-All packs: `--with-optional-packs` (includes product-value-loop + engineering-methods).
-
-### Manual (skills CLI)
-
-**Project-local (team):**
-
-```bash
-npx skills add obra/superpowers \
-  --skill writing-plans \
-  --skill test-driven-development \
-  --skill systematic-debugging \
-  -y
-```
-
-**Global (personal):**
-
-```bash
-npx skills add obra/superpowers \
-  --skill writing-plans \
-  --skill test-driven-development \
-  --skill systematic-debugging \
-  -g -y
-```
-
-Trust-review and pin before enterprise rollout (see `trust_policy` in recommended-skills.json). Superpowers may assume paths like `docs/superpowers/` — adapt to your repo layout.
+Review [upstream sources and exclusions](../recommended-skills.json) and the resulting diff before committing.
 
 ## Done when
 

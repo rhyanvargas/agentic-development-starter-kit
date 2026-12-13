@@ -29,13 +29,13 @@ isProject: false
 
 - Install agent skills for guidance
 - Wire **Dependabot** (free) + `**npm audit` CI\*\* into the kit
-- Catalog skills in `[recommended-skills.json](recommended-skills.json)`
+- Catalog skills in `[recommended-skills.json](../../recommended-skills.json)`
 
 **Out of scope:** npm Trusted Publishing / OIDC publish workflow (next pass after this lands).
 
 ## Kit constraint
 
-Per [AGENTS.md](AGENTS.md): do **not** commit third-party skill trees under `.agents/skills/` or `skills/`. Install with `-g` for local agent use; list in `recommended-skills.json` for adopters/maintainers.
+Per [AGENTS.md](../../AGENTS.md): do **not** commit third-party skill trees under `.agents/skills/` or `skills/`. Install with `-g` for local agent use; list in `recommended-skills.json` for adopters/maintainers.
 
 ## 1. Install skills (local agent)
 
@@ -55,11 +55,11 @@ Add two entries under `recommended` (or `optional` with `recommend-maintainers` 
 | `dependabot`                  | `github/awesome-copilot` / skill `dependabot` | `npx skills add github/awesome-copilot@dependabot -g`                    |
 | `npm-security-best-practices` | `aradotso/security-skills`                    | `npx skills add aradotso/security-skills@npm-security-best-practices -g` |
 
-Include trust notes: GitHub org (high trust); aradotso is smaller (783 installs) — review `SKILL.md` before team rollout. Refresh kit snapshot via `./scripts/prepare-create-adsk-snapshot.sh` so `[packages/create-adsk/kit-snapshot/recommended-skills.json](packages/create-adsk/kit-snapshot/recommended-skills.json)` matches.
+Include trust notes: GitHub org (high trust); aradotso is smaller (783 installs) — review `SKILL.md` before team rollout. Refresh kit snapshot via `./scripts/prepare-create-adsk-snapshot.sh` so `[packages/create-adsk/kit-snapshot/recommended-skills.json](../../packages/create-adsk/kit-snapshot/recommended-skills.json)` matches.
 
 ## 3. Wire Dependabot
 
-Add `[.github/dependabot.yml](.github/dependabot.yml)`:
+Add `[.github/dependabot.yml](../../.github/dependabot.yml)`:
 
 ```yaml
 version: 2
@@ -85,20 +85,20 @@ updates:
     labels: [dependencies, github-actions]
 ```
 
-Root lockfile already exists (`[package-lock.json](package-lock.json)` + workspace `[packages/create-adsk](packages/create-adsk)`).
+Root lockfile already exists (`[package-lock.json](../../package-lock.json)` + workspace `[packages/create-adsk](../../packages/create-adsk)`).
 
 **Manual (GitHub UI, once):** Security → enable Dependabot alerts + Dependabot security updates (free; not fully encoded in YAML).
 
 ## 4. npm audit in CI
 
-Extend `[.github/workflows/skills-ci.yml](.github/workflows/skills-ci.yml)` (already runs on every PR/`main`) with:
+Extend `[.github/workflows/skills-ci.yml](../../.github/workflows/skills-ci.yml)` (already runs on every PR/`main`) with:
 
 1. `npm ci` (reproducible install)
 2. `npm audit --audit-level=high` (fail on high/critical)
 
 Keep existing Tier 1 skill gates. Use Node 22 to match current workflow. Prefer `npm ci` without committing aggressive `ignore-scripts=true` in a root `.npmrc` (that can break legitimate tooling); apply `--ignore-scripts` only in the audit/install CI step if installs stay green without lifecycle scripts.
 
-Add matching verify line to `[.cursor/rules/project-cmds/RULE.md](.cursor/rules/project-cmds/RULE.md)`:
+Add matching verify line to `[.cursor/rules/project-cmds/RULE.md](../../.cursor/rules/project-cmds/RULE.md)`:
 
 ```bash
 npm ci && npm audit --audit-level=high
@@ -106,7 +106,7 @@ npm ci && npm audit --audit-level=high
 
 ## 5. Docs touch-up
 
-- `[SECURITY.md](SECURITY.md)`: short “Dependency security” section pointing at Dependabot + `npm audit` in CI
+- `[SECURITY.md](../../SECURITY.md)`: short “Dependency security” section pointing at Dependabot + `npm audit` in CI
 - Skip README churn unless a one-line pointer is needed under release/security
 
 ## 6. Verify

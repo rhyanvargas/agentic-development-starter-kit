@@ -38,10 +38,6 @@ npx create-adsk@latest status
 
 To add FDE to a saved profile, include `--packs fde` on both update commands. Review the diff before committing. Keep [organization policies](docs/customizing-org-rules.md) in separate `org-*` rule folders.
 
-## Find the right guide
+## Next steps
 
-- **Using ADSK** - [Installation, updates and troubleshooting](docs/using-adsk.md) · [Profiles and packs](docs/product/profiles-and-packs.md)
-- **Leading a team** - [Adoption guide](docs/product/for-eng-leads.md) · [Evaluate skills](docs/evaluating-skills.md)
-- **Maintaining this repository** - [Contribute](CONTRIBUTING.md) · [Sync the kit](docs/upgrading.md) · [Release to npm](docs/RELEASE.md)
-
-[Repository license](LICENSE)
+[Browse all guides](docs/README.md) · [Pilot with a team](docs/product/for-eng-leads.md) · [Contribute](CONTRIBUTING.md) · [Release to npm](docs/RELEASE.md) · [License](LICENSE)

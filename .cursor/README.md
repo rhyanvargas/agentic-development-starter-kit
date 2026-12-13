@@ -26,36 +26,13 @@ Optional Cursor wiring for **The Agentic Development Starter Kit (ADSK)**.
 | `/optimize-skill` | `skill-optimizer` |
 | `/update-readme` | `readme-authoring` |
 | `/run-skill-evals` | Skill eval harness (maintainer) |
-| `/sync-adsk` | Runs [`scripts/sync-adsk.sh`](../scripts/sync-adsk.sh) |
+| `/sync-adsk` | Refresh the saved app profile or sync a kit checkout |
 
 ### Rules (shipped)
 
 `project`, `project-cmds`, `testing`, `cursor-artifacts`, `skill-authoring`, `adopter-product`
 
-### Skills (discovery)
+## Sync the right repository
 
-Symlinks only (same first-party skills as `.agents/skills/`): `spec-driven-workflow`, `solution-architecture`, `devops-strategy-facilitator`, `release-automation`, `skill-optimizer`, `readme-authoring`, `supply-chain-gate`, `pull-request-authoring`, `create-article`.
-
-## Why
-
-Keep slash commands and rules thin; playbooks live in `skills/<name>/`. In this kit, `.cursor/skills/` and `.agents/skills/` both point at package source — do not duplicate trees.
-
-## How to sync
-
-**Ask the agent:** “Sync ADSK” or `/sync-adsk` — it should run the script (not hand-copy). Adopters need a kit checkout path or clone.
-
-```bash
-# adopter app:
-/path/to/adsk/scripts/sync-adsk.sh adopter --from /path/to/adsk
-
-# kit maintainers:
-./scripts/sync-adsk.sh kit
-```
-
-Step-by-step: [`docs/using-adsk.md`](../docs/using-adsk.md) (adopters), [`docs/upgrading.md`](../docs/upgrading.md) (both).
-
-## Gotchas
-
-- After adding a first-party skill under `skills/`, run `./scripts/sync-adsk.sh kit` so `.cursor/skills/<name>` is linked.
-- Adopter sync rewrites command skill paths to `.agents/skills/` (app layout); kit commands may still reference kit-relative discovery.
-- Do not commit vendored upstream skill trees into this kit’s discovery folders.
+- **Application** - Follow [update a saved profile](../docs/using-adsk.md#2-update-a-saved-profile). The CLI bundles Cursor files. A kit clone is only needed for the manual script path.
+- **Kit source** - Follow [kit maintenance](../docs/upgrading.md). Both discovery folders link to [first-party skills](../skills/). Keep playbooks there and keep commands thin.

@@ -41,7 +41,7 @@ isProject: false
 
 **Already done (engineering):**
 
-- [`.github/workflows/publish-create-adsk.yml`](../.github/workflows/publish-create-adsk.yml) — OIDC publish on `create-adsk-v*` tags
+- [`.github/workflows/publish-create-adsk.yml`](../../.github/workflows/publish-create-adsk.yml) — OIDC publish on `create-adsk-v*` tags
 - `packages/create-adsk` `publishConfig.access` + `provenance`
 - Runbook sections in [`docs/RELEASE.md`](../../docs/RELEASE.md) and [`SECURITY.md`](../../SECURITY.md)
 
@@ -195,7 +195,7 @@ See [`SECURITY.md`](../../SECURITY.md).
 
 ## 7. Optional — GitHub Security tab
 
-Enable **Dependabot alerts** + **Dependabot security updates** (free; not fully encoded in [`.github/dependabot.yml`](../.github/dependabot.yml)).
+Enable **Dependabot alerts** + **Dependabot security updates** (free; not fully encoded in [`.github/dependabot.yml`](../../.github/dependabot.yml)).
 
 ## Troubleshooting
 
