@@ -1,14 +1,18 @@
 // Build a reviewable, offline edition without reading any adopter workspace.
-import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { workflow } from "../skills/fde-kit/scripts/fde.mjs";
 
 const source = fileURLToPath(new URL("../skills/fde-kit/", import.meta.url));
-const output = process.argv[2];
-if (!output) throw new Error("Provide a new output directory");
+const [, , destination, option, ...extra] = process.argv;
+if (!destination || destination.startsWith("-") || extra.length || (option && option !== "--office")) {
+  throw new Error("Usage: node scripts/build-fde.mjs <new-directory> [--office]");
+}
+const output = resolve(destination);
 mkdirSync(output);
 const hashes = {};
 function emit(name, data) {
@@ -24,15 +28,36 @@ const diagrams = readdirSync(join(source, "assets/diagrams")).filter(f => f.ends
 for (const name of diagrams) emit(name, read("assets/diagrams/" + name));
 emit("Guide.md", [
   "# FDE Kit " + workflow.version,
+  "[Run a two-week pilot](Pilot-Runbook.md)",
   "Use one approved workspace per organization. A human owns each decision.",
   ...phases,
   "## Diagrams",
   ...diagrams.map(name => "- [" + name + "](" + name + ")"),
   "The architecture diagram includes proposed integrations. This edition operates locally.",
 ].join("\n\n") + "\n");
+emit("Pilot-Runbook.md", readFileSync(new URL("../docs/fde/pilot-runbook.md", import.meta.url)));
+if (option === "--office") {
+  const temp = mkdtempSync(join(tmpdir(), "fde-export-"));
+  try {
+    const doc = join(temp, "Pilot-Runbook.docx");
+    // Keep each numbered section together without embedding Office markup in GitHub docs.
+    const pageBreak = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n';
+    const input = readFileSync(join(output, "Pilot-Runbook.md"), "utf8")
+      .replace(/^## [2-9]\. /gm, pageBreak + "$&");
+    execFileSync("pandoc", ["-f", "gfm+raw_attribute", "-o", doc], { input });
+    const profile = pathToFileURL(join(temp, "profile")).href;
+    execFileSync("soffice", ["-env:UserInstallation=" + profile, "--headless",
+      "--convert-to", "pdf", "--outdir", temp, doc]);
+    for (const name of ["Pilot-Runbook.docx", "Pilot-Runbook.pdf"]) {
+      emit(name, readFileSync(join(temp, name)));
+    }
+  } finally {
+    rmSync(temp, { recursive: true, force: true });
+  }
+}
 emit("Templates.md", read("references/outputs.md"));
 emit("Readiness.csv", execFileSync(process.execPath, [join(source, "scripts/fde.mjs"), "checklist"]));
-for (const name of ["SKILL.md", "scripts/fde.mjs", "references/records.md", "references/outputs.md",
+for (const name of ["SKILL.md", "scripts/fde.mjs", "references/records.md", "references/pilot.md", "references/outputs.md",
   "assets/readiness.json", "assets/workflow.json", ...diagrams.map(f => "assets/diagrams/" + f)]) {
   const file = "fde-kit/" + name;
   mkdirSync(join(output, file, ".."), { recursive: true });

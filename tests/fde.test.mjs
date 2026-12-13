@@ -69,7 +69,22 @@ test("portable pack matches the workflow and manifest", async t => {
   execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/build-fde.mjs", import.meta.url)), out]);
   const manifest = JSON.parse(readFileSync(join(out, "manifest.json"), "utf8"));
   assert.equal(manifest.schema, workflow.schema);
+  const runbook = readFileSync(join(out, "Pilot-Runbook.md"), "utf8");
+  assert.equal(runbook, readFileSync(new URL("../docs/fde/pilot-runbook.md", import.meta.url), "utf8"));
+  for (const name of ["Pilot-Runbook.md", "fde-kit/references/pilot.md"]) {
+    assert.ok(manifest.sha256[name]);
+  }
+  assert.match(readFileSync(join(out, "fde-kit/SKILL.md"), "utf8"), /references\/pilot\.md/);
+  for (const phase of workflow.phases) assert.ok(runbook.includes("**" + phase.name + "**"));
+  const offline = join(out, "fde-kit");
+  const record = join(dir, "routing.json");
+  const invoke = (...args) => execFileSync(process.execPath, ["scripts/fde.mjs", ...args], { cwd: offline });
+  invoke("init", record, "demo", "routing", "Validate");
+  const result = JSON.parse(invoke("status", record, "demo", "routing"));
+  assert.equal(result.status, "Hold");
+  assert.ok(result.missing.includes("baseline"));
   const guide = readFileSync(join(out, "Guide.md"), "utf8");
+  assert.ok(guide.includes("(Pilot-Runbook.md)"));
   for (const phase of workflow.phases) {
     assert.ok(guide.includes(phase.question));
     for (const field of phase.requires) assert.ok(guide.includes("- [ ] " + field));
