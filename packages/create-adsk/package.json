@@ -1,6 +1,6 @@
 {
   "name": "create-adsk",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "description": "Adopt the Agentic Development Starter Kit as a versioned profile (skills + Cursor wiring).",
   "type": "module",
   "bin": {
