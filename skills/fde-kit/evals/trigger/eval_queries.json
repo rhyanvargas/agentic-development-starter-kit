@@ -78,5 +78,13 @@
   {
     "query": "Optimize the description of an agent skill.",
     "should_trigger": false
+  },
+  {
+    "query": "Guide our two-week FDE pilot from baseline to handoff.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a unit test for a routing function.",
+    "should_trigger": false
   }
 ]

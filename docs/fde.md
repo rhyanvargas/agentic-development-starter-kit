@@ -5,6 +5,8 @@ It installs [fde-kit](../skills/fde-kit/SKILL.md) and leaves profile defaults al
 The skill is a local guide. It cannot authorize production, access a customer
 system or determine whether a cited measurement is true.
 
+**Start here:** [Run a two-week pilot](fde/pilot-runbook.md) with a fictional routing example, prompts, a scorecard and handoff criteria.
+
 ## Install or update
 
 Use create-adsk 0.4.0 or later. Run from the application root on a clean branch.
@@ -41,6 +43,7 @@ does not clear a claim for external use.
 | Edit | Source under skills/fde-kit | Check |
 | --- | --- | --- |
 | Phase or evidence requirement | [workflow.json](../skills/fde-kit/assets/workflow.json) | Status and generated guide agree |
+| Pilot procedure | [Runbook](fde/pilot-runbook.md) and [agent guidance](../skills/fde-kit/references/pilot.md) | Review both against the phase definitions and pilot evals |
 | Agent instructions | [SKILL.md](../skills/fde-kit/SKILL.md) | Trigger and output cases in evals |
 | Readiness practices | [readiness.json](../skills/fde-kit/assets/readiness.json) | CSV includes stable IDs and starts unassessed |
 | Brief and handoff format | [outputs.md](../skills/fde-kit/references/outputs.md) | Review the rendered templates |
@@ -64,8 +67,20 @@ node --test tests/fde.test.mjs
 node scripts/build-fde.mjs ../fde-review
 ```
 
-Use a fresh destination. The build emits a Markdown guide, templates, control
-CSV, Mermaid files, installable skill directory and SHA-256 manifest. Verify
-the commit and review the generated edition. Google Drive, Office files and
-PNG publication remain separate manual release tasks. Do not edit a published
-copy as the master. Restore the prior kit and record backup if a pilot fails.
+Use a fresh destination. The build includes the pilot runbook, phase guide,
+templates, control CSV, Mermaid sources and installable skill. Verify the
+commit and SHA-256 manifest before distributing the edition.
+
+To generate Word and PDF copies from the same runbook, install Pandoc and
+LibreOffice (`soffice` on PATH) and run from a clean checkout.
+
+```sh
+node scripts/build-fde.mjs ../fde-office-review --office
+```
+
+A failed export can leave a partial directory. Discard it and retry in a
+new directory. Never distribute a build without its completed manifest.
+Review page breaks and commands before manually uploading the approved
+edition to Drive. Keep organization-specific examples and evidence private.
+Edit the Markdown source for future changes. Restore the previous edition
+and record backup if a pilot fails.

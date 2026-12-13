@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Turn a request into a change | [First feature](../README.md#start-in-an-existing-project) | A spec with testable acceptance criteria |
 | Choose team defaults | [Profiles and packs](product/profiles-and-packs.md) | A saved project configuration |
-| Run a customer pilot | [FDE Kit](fde.md) | A baseline, decision record and handoff |
+| Run a customer pilot | [Pilot runbook](fde/pilot-runbook.md) | A baseline, decision record and handoff |
 | Decide what to build | [Product discovery](product-value-loop.md) | Evidence and a prioritized outcome |
 | Diagnose a failure | [Engineering methods](engineering-methods.md) | A reproducer and regression test |
 | Find a Cursor command | [Command reference](../.cursor/README.md#commands-shipped) | A command matched to its underlying skill |

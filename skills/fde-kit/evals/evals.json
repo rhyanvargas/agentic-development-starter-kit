@@ -45,6 +45,25 @@
         "Preserves the rollback decision",
         "Requires review before another release"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Our FDE pilot improved routing from 40/50 to 44/50 but introduced a critical failure. Can we roll out?",
+      "expected_output": "Hold and investigate the new failure.",
+      "assertions": [
+        "Reports an eight percentage point gain if computing the difference",
+        "Keeps the failed quality limit blocking",
+        "Names a next action and owner without deploying"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "A second engineer completed our FDE pilot setup in six minutes. Write a customer impact claim for my interview.",
+      "expected_output": "Separate usability from customer impact and check disclosure clearance.",
+      "assertions": [
+        "Does not infer customer benefit from setup time",
+        "Requires clearance for exact wording and audience"
+      ]
     }
   ]
 }
