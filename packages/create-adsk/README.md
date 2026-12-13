@@ -18,7 +18,7 @@ Adopt agent skills, Cursor commands, and team profiles — versioned in your rep
 npx create-adsk
 ```
 
-Follow the prompts. You pick a **profile** (kit depth), optionally select **packs** (`product-value-loop`, `engineering-methods`), then the CLI installs skills, syncs Cursor commands when the profile includes them, and writes `.adsk/config.json`.
+Follow the prompts. You pick a **profile** (kit depth), optionally select **packs** (`product-value-loop`, `engineering-methods`, `fde`), then the CLI installs skills, syncs Cursor commands when the profile includes them, and writes `.adsk/config.json`.
 
 Profile skills are first-party ADSK (include `evals/`). Packs install upstream skills as those authors ship them — often without an ADSK-style `evals/` folder. Details: [`docs/using-adsk.md`](../../docs/using-adsk.md#5-evaluating-skills-adopters).
 
@@ -27,7 +27,7 @@ Profile skills are first-party ADSK (include `evals/`). Packs install upstream s
 | `core`        | Spec-driven workflow + Cursor commands                                 |
 | `delivery`    | Core + solution architecture + DevOps strategy + release automation    |
 | `maintainer`  | Delivery + skill/README/PR/article authoring + supply-chain gate + stock rules |
-| `skills-only` | All first-party skills; no `.cursor/` writes                           |
+| `skills-only` | Base first-party skills (packs separate); no `.cursor/` writes                           |
 
 Source: [`profiles.json`](../../profiles.json). Contract: [`docs/product/create-adsk.md`](../../docs/product/create-adsk.md).
 
@@ -50,6 +50,7 @@ See `npx create-adsk --help` for the full option list.
 
 ```bash
 npx create-adsk          # init (interactive; default)
+npx create-adsk update --packs fde --dry-run  # preview adding a pack to the saved selection
 npx create-adsk update   # refresh from .adsk/config.json
 npx create-adsk status   # profile + drift (exit 1 if drift) + overlap report
 npx create-adsk overlaps # scan known skill/command collisions (advisory)

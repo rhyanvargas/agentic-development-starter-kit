@@ -58,7 +58,7 @@ program
   .option("--force-rules", "Overwrite existing stock rules", false)
   .option(
     "--with-optional-packs",
-    "Include all optional packs (product-value-loop, engineering-methods); default off with --yes",
+    "Include all registered optional packs; default off with --yes",
     false,
   )
   .option(
@@ -89,6 +89,7 @@ program
 
 program
   .command("update")
+  .option("--packs <ids>", "Add optional packs without dropping saved selections")
   .description("Refresh skills + Cursor from saved .adsk/config.json")
   .option("--target <dir>", "App root", ".")
   .option("--dry-run", "Print actions without writing", false)
@@ -96,6 +97,7 @@ program
   .action(async (opts) => {
     try {
       await runUpdate({
+        packsFlag: opts.packs,
         target: opts.target,
         dryRun: Boolean(opts.dryRun),
         forceRules: Boolean(opts.forceRules),

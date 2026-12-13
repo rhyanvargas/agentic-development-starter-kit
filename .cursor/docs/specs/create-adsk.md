@@ -27,13 +27,13 @@ Profiles: [`profiles.json`](../../../profiles.json).
 ### Functional
 
 - [x] REQ-001: `npx create-adsk` (and `init`) interactively selects a profile from `profiles.json` (`core` | `delivery` | `maintainer` | `skills-only`) — not a free-form multi-select of arbitrary skills.
-- [x] REQ-002: After profile choice, optionally select **workflow packs** from `optional_packs.packs` in `profiles.json` (multiselect; defaults off). Packs are methodology contracts (`product-value-loop`, `engineering-methods`), not a skill picker. Non-interactive: `--packs <ids>` or `--with-optional-packs` (all). Config stores pack IDs in `optionalPacks`.
+- [x] REQ-002: After profile choice, optionally select **workflow packs** from `optional_packs.packs` in `profiles.json` (multiselect; defaults off). Packs are methodology contracts (`product-value-loop`, `engineering-methods`, `fde`), not a skill picker. Non-interactive: `--packs <ids>` or `--with-optional-packs` (all). Config stores pack IDs in `optionalPacks`.
 - [x] REQ-003: Skill installation shells out to `npx skills add` with `--skill` flags for the profile’s skill list (and `-y` / non-interactive when `--yes`).
 - [x] REQ-004: When profile `cursor` is `commands`, sync Cursor commands into the target app (path rewrite to `.agents/skills/<name>`), reusing adopter sync behavior.
 - [x] REQ-005: When profile `rules` is `stock`, add stock rules add-if-missing (same set as `sync-adsk.sh`); never overwrite existing rules unless `--force-rules`.
 - [x] REQ-006: When profile is `skills-only` (`cursor: none`), perform no `.cursor/commands` or `.cursor/rules` writes.
 - [x] REQ-007: Write `.adsk/config.json` with at least: `version`, `profile`, `cursor`, `rules`, `scope`, `kitRef`, `optionalPacks`.
-- [x] REQ-008: `npx create-adsk update` refreshes skills and re-syncs Cursor artifacts according to the saved config (skip Cursor when `cursor` is `none`).
+- [x] REQ-008: `npx create-adsk update` refreshes skills and re-syncs Cursor artifacts according to the saved config (skip Cursor when `cursor` is `none`). `update --packs <ids>` adds new packs without removing prior choices. Validate IDs before refresh and save only after successful installation.
 - [x] REQ-009: `npx create-adsk status` prints installed profile, kit ref, cursor/rules mode, and obvious drift (e.g. missing skills from profile).
 - [x] REQ-010: Support `--yes` (non-interactive defaults), `--dry-run`, and `--scope project|global` (default project).
 - [x] REQ-011: Non-interactive profile selection via `--profile <id>` for CI/scripts.

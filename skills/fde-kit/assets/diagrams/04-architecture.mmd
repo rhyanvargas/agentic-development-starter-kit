@@ -1,0 +1,28 @@
+flowchart TD
+    A["Codex"]:::c0
+    B["Claude Code"]:::c0
+    C["Copilot"]:::c0
+    D["Tool adapters"]:::c1
+    E["FDE coordinator"]:::c1
+    F["Skills and templates"]:::c0
+    G["Decision checks"]:::c0
+    H["Project state"]:::c0
+    I["Approved connectors"]:::c2
+    J["GitHub"]:::c2
+    K["Drive"]:::c2
+    L["Azure DevOps"]:::c2
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    G -->|Optional| I
+    I --> J
+    I --> K
+    I --> L
+    classDef c0 fill:#132945,stroke:#579CFB,color:#E2EAF4,stroke-width:1.5px
+    classDef c1 fill:#10373F,stroke:#22D3EE,color:#C8F9FF,stroke-width:1.5px
+    classDef c2 fill:#2B2249,stroke:#A78BFA,color:#EEE7FF,stroke-width:1.5px
+    classDef c3 fill:#392E1C,stroke:#F5B85F,color:#FFE5B4,stroke-width:1.5px
