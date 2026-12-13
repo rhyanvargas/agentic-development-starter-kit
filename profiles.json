@@ -47,7 +47,7 @@
       "rules": "stock"
     },
     "skills-only": {
-      "description": "All first-party skills; no Cursor commands or rules writes.",
+      "description": "Base first-party skills (optional packs separate); no Cursor commands or rules writes.",
       "skills": [
         "spec-driven-workflow",
         "solution-architecture",
@@ -84,6 +84,13 @@
         "prompt_default": false,
         "entry_ids": ["engineering-methods"],
         "docs": "docs/engineering-methods.md"
+      },
+      {
+        "id": "fde",
+        "description": "Guide a customer engagement from discovery through verified outcomes and handoff.",
+        "prompt_default": false,
+        "entry_ids": ["fde-kit"],
+        "docs": "docs/fde.md"
       }
     ]
   },

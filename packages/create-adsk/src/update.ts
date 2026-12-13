@@ -1,3 +1,5 @@
+import { installPacks } from "./install-packs.js";
+import { loadProfiles, parsePackIdsFlag } from "./profiles.js";
 import { readConfig, writeConfig } from "./config.js";
 import { syncCursor } from "./cursor-sync.js";
 import { reportOverlaps } from "./overlaps.js";
@@ -12,6 +14,7 @@ import type { AdskConfig } from "./types.js";
 
 export interface UpdateOptions {
   target: string;
+  packsFlag?: string;
   dryRun: boolean;
   forceRules: boolean;
   snapshotRoot?: string;
@@ -28,6 +31,11 @@ export async function runUpdate(opts: UpdateOptions): Promise<AdskConfig> {
 
   const snapshotRoot = getSnapshotRoot(opts.snapshotRoot);
   const kitRef = readKitRef(snapshotRoot);
+
+  // Reject unknown IDs before invoking any installer.
+  const profiles = opts.packsFlag === undefined ? undefined : loadProfiles(snapshotRoot);
+  const requested = profiles ? parsePackIdsFlag(opts.packsFlag ?? "", profiles) : [];
+  const additions = [...new Set(requested)].filter(id => !existing.optionalPacks.includes(id));
 
   const updateArgv = resolveSkillsRunnerArgv(
     buildSkillsUpdateArgv({
@@ -46,6 +54,10 @@ export async function runUpdate(opts: UpdateOptions): Promise<AdskConfig> {
   });
   if (result.code !== 0) {
     throw new Error(`skills update failed (exit ${result.code})`);
+  }
+
+  if (profiles && additions.length) {
+    await installPacks(snapshotRoot, profiles, additions, { ...opts, scope: existing.scope });
   }
 
   if (!opts.dryRun) {
@@ -77,7 +89,11 @@ export async function runUpdate(opts: UpdateOptions): Promise<AdskConfig> {
     console.log("[dry-run] no files written");
   }
 
-  const next: AdskConfig = { ...existing, kitRef };
+  const next: AdskConfig = {
+    ...existing,
+    kitRef,
+    optionalPacks: [...existing.optionalPacks, ...additions],
+  };
   if (!opts.dryRun) {
     writeConfig(opts.target, next);
   }

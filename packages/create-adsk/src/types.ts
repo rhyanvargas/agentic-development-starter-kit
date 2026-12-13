@@ -47,6 +47,8 @@ export interface AdskConfig {
 }
 
 export interface RecommendedSkillEntry {
+  source?: string;
+  skills?: string[];
   id: string;
   install?: string;
   install_global?: string;

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Resume the FDE pilot and flag gaps in the handoff.",
+    "should_trigger": true
+  },
+  {
+    "query": "I inherited an enterprise customer pilot in staging. What decision comes next?",
+    "should_trigger": true
+  },
+  {
+    "query": "Onboard this customer engagement into FDE Kit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plan the field engineer weekly evidence review.",
+    "should_trigger": true
+  },
+  {
+    "query": "Assess whether our pilot data supports customer handoff.",
+    "should_trigger": true
+  },
+  {
+    "query": "Capture a forward deployed engineering outcome from this review.",
+    "should_trigger": true
+  },
+  {
+    "query": "Guide discovery for a new client engagement with no baseline.",
+    "should_trigger": true
+  },
+  {
+    "query": "Reopen the pilot after rollback and review the evidence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check missing customer acceptance evidence before our FDE rollout.",
+    "should_trigger": true
+  },
+  {
+    "query": "The client cannot run the service independently. How do we handle handoff?",
+    "should_trigger": true
+  },
+  {
+    "query": "Debug a failing API unit test.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a resume for a forward deployed engineer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draw a C4 diagram for these services.",
+    "should_trigger": false
+  },
+  {
+    "query": "Publish the next npm release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this customer support email.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a GitHub Actions deployment workflow.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find a skill for customer discovery.",
+    "should_trigger": false
+  },
+  {
+    "query": "Make a pull request from my commits.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a technical spec for a cache.",
+    "should_trigger": false
+  },
+  {
+    "query": "Optimize the description of an agent skill.",
+    "should_trigger": false
+  }
+]

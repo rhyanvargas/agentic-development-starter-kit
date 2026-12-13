@@ -19,6 +19,8 @@ This repository is documentation/templates plus `scripts/sync-adsk.sh`, Tier 1 s
 # Smoke (sync script):  ./scripts/sync-adsk.sh self-check
 # Kit symlinks:         ./scripts/sync-adsk.sh kit
 # Dry-run kit:          ./scripts/sync-adsk.sh kit --dry-run
+# FDE pack tests:      node --test tests/fde.test.mjs
+# FDE offline release: node scripts/build-fde.mjs <new-output-directory>
 # Skill Tier 1 gates:   ./scripts/check-skills-ci.sh
 # Skill Tier 1 fixtures:./scripts/check-skills-ci.sh --self-test
 # Skill Tier 2 package: ./scripts/run-skill-evals-soft.sh [--all] [--skill NAME]

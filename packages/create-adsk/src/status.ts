@@ -10,7 +10,7 @@ import {
   type OverlapFinding,
   type OverlapScanResult,
 } from "./overlaps.js";
-import { getProfile, loadProfiles } from "./profiles.js";
+import { getProfile, loadProfiles, loadRecommendedSkills, findOptionalPack } from "./profiles.js";
 import { getSnapshotRoot } from "./snapshot.js";
 
 export interface StatusResult {
@@ -52,7 +52,22 @@ export function runStatus(opts: {
       : join(opts.target, ".agents", "skills");
 
   const drift: string[] = [];
-  for (const skill of profile.skills) {
+  const required = new Set(profile.skills);
+  if (cfg.optionalPacks.length) {
+    const registry = loadRecommendedSkills(snapshotRoot);
+    for (const id of cfg.optionalPacks) {
+      const pack = profiles.optional_packs.packs.find(p => p.id === id);
+      if (!pack) drift.push(`unknown optional pack: ${id}`);
+      for (const entryId of pack?.entry_ids ?? []) {
+        const entry = findOptionalPack(registry, entryId);
+        // Upstream packs can use agent-specific layouts.
+        if (entry && entry.source === profiles.kit_source) {
+          for (const name of entry.skills ?? []) required.add(name);
+        }
+      }
+    }
+  }
+  for (const skill of required) {
     const skillMd = join(skillsRoot, skill, "SKILL.md");
     if (!existsSync(skillMd)) {
       drift.push(`missing skill: ${skill} (${skillMd})`);

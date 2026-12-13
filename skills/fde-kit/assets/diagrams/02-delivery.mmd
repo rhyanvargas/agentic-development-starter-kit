@@ -1,0 +1,22 @@
+flowchart TD
+    A["Discover"]:::c1
+    B["Define"]:::c0
+    C["Build"]:::c0
+    D{"Validated?"}:::c3
+    E["Deploy in stages"]:::c0
+    F["Measure impact"]:::c1
+    G["Handoff or retire"]:::c2
+    A -->|User task| B
+    B -->|Success criteria| C
+    C -->|Working change| D
+    D -->|Fix| C
+    D -->|Reframe| B
+    D -->|Approved| E
+    E -->|Rollback| D
+    E -->|Stable| F
+    F -->|New need| A
+    F -->|Close| G
+    classDef c0 fill:#132945,stroke:#579CFB,color:#E2EAF4,stroke-width:1.5px
+    classDef c1 fill:#10373F,stroke:#22D3EE,color:#C8F9FF,stroke-width:1.5px
+    classDef c2 fill:#2B2249,stroke:#A78BFA,color:#EEE7FF,stroke-width:1.5px
+    classDef c3 fill:#392E1C,stroke:#F5B85F,color:#FFE5B4,stroke-width:1.5px

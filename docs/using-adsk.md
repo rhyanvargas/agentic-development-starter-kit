@@ -28,14 +28,14 @@ Skills in **your** project live under `.agents/skills/` ([agentskills.io](https:
 npx create-adsk
 ```
 
-Follow the prompts. Pick a **profile** (kit depth), then optional **packs** (methodology: `product-value-loop`, `engineering-methods`), then install. See [product/profiles-and-packs.md](product/profiles-and-packs.md).
+Follow the prompts. Pick a **profile** (kit depth), then optional **packs** (methodology: `product-value-loop`, `engineering-methods`, `fde`), then install. See [product/profiles-and-packs.md](product/profiles-and-packs.md).
 
 | Profile       | What you get                                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `core`        | `spec-driven-workflow` + Cursor commands                                                                                   |
 | `delivery`    | Core + solution architecture + DevOps strategy + release automation + Cursor commands                                      |
 | `maintainer`  | Delivery + skill-optimizer + readme-authoring + supply-chain-gate + pull-request-authoring + create-article + Cursor commands + stock rules |
-| `skills-only` | All first-party skills; no `.cursor/` writes                                                                               |
+| `skills-only` | Base first-party skills (optional packs separate); no `.cursor/` writes                                                                               |
 
 ### Non-interactive
 
@@ -47,6 +47,8 @@ npx create-adsk --profile core --yes --packs engineering-methods
 `--profile` chooses the profile; `--yes` skips prompts (`core` if you omit `--profile`). Packs: `--packs <ids>` or `--with-optional-packs` (all). Playbooks: [product-value-loop.md](product-value-loop.md), [engineering-methods.md](engineering-methods.md).
 
 **Packs vs first-party layout:** Profile skills are **first-party ADSK** — they install with `evals/` (and usually `references/`). Optional packs pull **upstream** skills (wondelai, deanpeters, Superpowers, …) **as those authors ship them**, so many pack skills will not have an ADSK-style `evals/` folder. That is expected, not a broken install. See [§5 Evaluating skills](#5-evaluating-skills-adopters).
+
+For customer engagements, select the [FDE pack](fde.md) with `--packs fde`. Keep organization records outside the skill directory.
 
 Later: `npx create-adsk update` · `npx create-adsk status` · `npx create-adsk overlaps`.  
 Flags and local kit path: [`packages/create-adsk/README.md`](../packages/create-adsk/README.md).

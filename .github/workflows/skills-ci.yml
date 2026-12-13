@@ -31,6 +31,12 @@ jobs:
       - name: npm audit (high+)
         run: npm audit --audit-level=high
 
+      - name: Test installer and local FDE workflow
+        run: |
+          npm run typecheck -w create-adsk
+          npm test -w create-adsk
+          node --test tests/fde.test.mjs
+
       - name: Tier 1 skill gates
         run: ./scripts/check-skills-ci.sh
 

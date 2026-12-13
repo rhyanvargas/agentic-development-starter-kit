@@ -68,12 +68,13 @@ Profiles: [`profiles.json`](profiles.json). Contract: [docs/product/create-adsk.
 | **Adopter CLI** | [`packages/create-adsk`](packages/create-adsk) | `npx create-adsk` — init / update / status |
 | **Sync script** | [`scripts/sync-adsk.sh`](scripts/sync-adsk.sh) | Kit discovery links + adopter Cursor sync (`kit` / `adopter` / `self-check`) |
 | **Brand assets** | [`assets/`](assets/) | Logo, favicons, social preview (`social-preview.svg` / `.png`) |
-| **Recommended upstream** | [`recommended-skills.json`](recommended-skills.json) | Pinned external skills for **adopter apps** (not shipped as first-party) |
+| **Recommended upstream** | [`recommended-skills.json`](recommended-skills.json) | Upstream recommendations and optional pack install entries |
 
 **Your app** should use `.agents/skills/` only — see [docs/using-adsk.md](docs/using-adsk.md).
 
 ## First-party skills
 
+- **`fde-kit`** (optional [fde pack](docs/fde.md)) guides customer evidence, rollout review and handoff.
 - **`spec-driven-workflow`** — spec → plan → implement → review (+ brownfield extract)
 - **`solution-architecture`** — sized C4 packets, ADRs, risks (`/design-architecture`)
 - **`devops-strategy-facilitator`** — concise CI/CD, branching, environments strategy
@@ -91,7 +92,7 @@ Source of truth for which profile installs which skills: [`profiles.json`](profi
 Install after trust review — pins and commands in [`recommended-skills.json`](recommended-skills.json):
 
 - **Recommended:** Superpowers (full tree), Vercel Labs `find-skills`, Dependabot guide, npm security best practices; Anthropic `skill-creator` (maintainers)
-- **Optional packs (create-adsk):** `engineering-methods` ([docs](docs/engineering-methods.md)), `product-value-loop` ([docs](docs/product-value-loop.md)), plus `frontend-design`
+- **Optional packs (create-adsk):** `fde` ([field delivery](docs/fde.md)), `engineering-methods` ([docs](docs/engineering-methods.md)), `product-value-loop` ([docs](docs/product-value-loop.md)), plus `frontend-design`
 
 ## Product value loop (optional)
 
