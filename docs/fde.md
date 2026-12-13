@@ -7,25 +7,23 @@ system or determine whether a cited measurement is true.
 
 ## Install or update
 
-Use these commands once the CLI containing this pack is published. For a
-development build, substitute `node /path/to/packages/create-adsk/dist/cli.js`
-for `npx create-adsk`. Remote installs also require the skill on the kit's default branch.
+Use create-adsk 0.4.0 or later. Run from the application root on a clean branch.
 
 ```sh
 # New adopter
-npx create-adsk --profile delivery --yes --packs fde
+npx create-adsk@latest --profile delivery --yes --packs fde
 
 # Existing adopter, preserving the current profile and pack choices
-npx create-adsk update --packs fde --dry-run
-npx create-adsk update --packs fde
-npx create-adsk status
+npx create-adsk@latest update --packs fde --dry-run
+npx create-adsk@latest update --packs fde
+npx create-adsk@latest status
 ```
 
 Start with a clean branch and review the diff before adopting an update. The
 update command refreshes installed skills and Cursor wiring as usual. It adds
 newly selected packs once. It does not remove other packs, upgrade customer
 records or roll back partially written files if an external installer fails.
-After registration, use ordinary `npx create-adsk update` for refreshes.
+After registration, use ordinary `npx create-adsk@latest update` for refreshes.
 Status checks the first-party skill marker. A missing marker requires a reinstall
 of the skill, since saved selections are not treated as new installs.
 

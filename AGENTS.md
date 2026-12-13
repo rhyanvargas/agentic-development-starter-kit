@@ -22,7 +22,7 @@ Do not hand-copy skill trees or Cursor files.
 | **Adopter app with `.adsk/config.json`** | `npx create-adsk update` (or `status`) |
 | **Adopter app (script path)** | Resolve kit checkout → `<kit>/scripts/sync-adsk.sh adopter --from <kit>` from the app root |
 
-Playbook: [`.cursor/commands/sync-adsk.md`](.cursor/commands/sync-adsk.md). Dual-audience steps: [docs/upgrading.md](docs/upgrading.md).
+Playbook: [`.cursor/commands/sync-adsk.md`](.cursor/commands/sync-adsk.md). Kit maintenance: [docs/upgrading.md](docs/upgrading.md).
 
 ## Kit layout (this repo)
 

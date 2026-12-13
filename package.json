@@ -10,7 +10,13 @@
     "test:create-adsk": "npm run test -w create-adsk",
     "build:create-adsk": "npm run build -w create-adsk",
     "snapshot:create-adsk": "bash scripts/prepare-create-adsk-snapshot.sh",
-    "self-check": "bash scripts/sync-adsk.sh self-check"
+    "self-check": "bash scripts/sync-adsk.sh self-check",
+    "release": "node scripts/release.mjs",
+    "release:dry": "node scripts/release.mjs dry",
+    "release:status": "node scripts/release.mjs status",
+    "release:patch": "node scripts/release.mjs patch",
+    "release:minor": "node scripts/release.mjs minor",
+    "release:major": "node scripts/release.mjs major"
   },
   "engines": {
     "node": ">=20"

@@ -1,121 +1,44 @@
-# Releases — ADSK
+# Release create-adsk to npm
 
-Two release tracks share `main` but are **independent**:
+**The release PR merge authorizes publication.** A normal feature PR, a kit release or a local preview does not publish the CLI.
 
-| Track                   | What ships                                     | Trigger                                | Version source                                  |
-| ----------------------- | ---------------------------------------------- | -------------------------------------- | ----------------------------------------------- |
-| **Kit** (GitHub)        | Skills, Cursor wiring, docs, scripts           | Merge release-please PR → `vX.Y.Z` tag | `version.txt` / `.release-please-manifest.json` |
-| **npm** (`create-adsk`) | CLI package adopters run via `npx create-adsk` | Push `create-adsk-vX.Y.Z` tag          | `packages/create-adsk/package.json` `version`   |
+## Prepare once
 
-Merging to `main` does **not** publish to npm. Publishing to npm does **not** cut a kit GitHub release.
+Use a full clone with Git tags, Node.js 24, npm, Bash, Git and the GitHub CLI. Authenticate with `gh auth login` and configure Git push access to `origin`. Use `npm ci` for dependencies. pnpm is optional and runs the same root scripts. Commit only the npm lockfile.
 
-```mermaid
-flowchart TD
-  pr[Merge feature PR to main] --> ci[tier1 CI green]
-  ci --> kitOpt{Want kit GitHub release?}
-  kitOpt -->|yes| rp[Merge release-please Release PR]
-  rp --> vtag[vX.Y.Z tag + GitHub Release]
-  ci --> npmOpt{Want npm create-adsk update?}
-  npmOpt -->|yes| bump[Bump packages/create-adsk version on main]
-  bump --> ntag[Push create-adsk-vX.Y.Z tag]
-  ntag --> oidc[publish-create-adsk.yml → npm]
+Keep the npm [trusted publisher](https://docs.npmjs.com/trusted-publishers/) configured for this repository and `publish-create-adsk.yml`. The workflow needs permission to push package tags. Require PR reviews on main if the team needs an enforced approval count.
+
+## Ship a release
+
+Start on clean, current main after merging the changes you want to ship.
+
+```sh
+git pull --ff-only --tags
+pnpm release
 ```
 
-## Day-to-day: push kit updates
+With npm, run `npm run release`. The command compares the package and lockfile with npm, lists changes since the last CLI tag and suggests a version. Type a bump level or press Enter to cancel. Review the suggestion against actual compatibility.
 
-1. Open a PR → approve workflows if prompted → wait for required **`tier1`** → merge (no bypass).
-2. Use Conventional Commit **PR titles** (`feat:`, `fix:`, `docs:`, …). User-visible skill/adopter changes should be `feat` / `fix` so they appear in the kit changelog.
-3. release-please opens/updates a **Release PR** (e.g. `chore(main): release 0.5.1`) that bumps `CHANGELOG.md` + `version.txt`.
-4. When you want a kit GitHub release, merge that Release PR → creates `vX.Y.Z` + GitHub Release.
+| Intent | pnpm | npm |
+| --- | --- | --- |
+| Compare workspace and npm | `pnpm release:status` | `npm run release:status` |
+| Preview without writes | `pnpm release:dry` | `npm run release:dry` |
+| Fix a bug | `pnpm release:patch` | `npm run release:patch` |
+| Add a compatible feature | `pnpm release:minor` | `npm run release:minor` |
+| Introduce a breaking change | `pnpm release:major` | `npm run release:major` |
 
-Most commits stop after step 1–2. Steps 3–4 are optional timing (batch several features into one kit release).
+1. The command creates a release branch, updates the version, lockfile, package changelog and snapshot, runs checks, pushes and opens a PR. Explicit bump commands skip the prompt.
+2. Review the changed files and edit generated commit subjects into useful release notes. Wait for CI. Merge the release PR into main using squash or a merge commit.
+3. [Publish workflow](../.github/workflows/publish-create-adsk.yml) checks the merged PR, branch name, version increment, lockfile and changelog. It tests and packs the CLI, tags the merge commit, publishes via OIDC and checks npm's `gitHead`.
+4. Return to main and refresh tags before preparing another release. Run `./scripts/verify-create-adsk-registry.sh --npx` to smoke-test the published CLI.
 
-| Artifact                               | Role                                                   |
-| -------------------------------------- | ------------------------------------------------------ |
-| `.github/workflows/release-please.yml` | Push to `main`, weekly cron fallback, manual dispatch  |
-| `release-please-config.json`           | `simple` release type → `CHANGELOG.md` + `version.txt` |
-| `.release-please-manifest.json`        | Last released kit version                              |
-| `version.txt`                          | Kit semver                                             |
-| `CHANGELOG.md`                         | Kit changelog                                          |
+## Recover safely
 
-### When release-please fails
+- **Local failure** - Inspect `git status` on the release branch. Fix the failing check and finish that PR. If the branch was pushed but PR creation failed, run `gh pr create --base main` from it.
+- **Workflow failure** - Inspect the failed step and rerun the original workflow after fixing transient issues. The workflow skips published versions and fails on a conflicting commit. Never move a published tag.
+- **Manual test** - Run the publish workflow with dry run enabled to build and pack only. A live manual retry requires selecting the matching existing package tag. Pushing a tag alone no longer publishes.
+- **Bad release** - Fix or revert the change and ship a new patch. Published versions are immutable.
 
-`release-please` is **not** a required merge check (`tier1` / `skills-ci` is). A red run after merging to `main` does **not** block shipping code or npm publish — it only means the Release PR may not have been opened/updated yet.
+## GitHub kit releases
 
-| Symptom | Likely cause | What to do |
-| ------- | ------------ | ---------- |
-| `No server is currently available to service your request` | Transient GitHub API outage (503) | Use a recovery option below — no code change needed |
-| Release PR missing after `feat:` / `fix:` merges | Failed or skipped release-please run | Refresh release-please (below), then check open PRs for `chore(main): release …` |
-| `GitHub Actions is not permitted to create or approve pull requests` | Repo workflow permissions | [Permissions note](#permissions-note) — enable PR creation for Actions |
-| Failures persist after reruns **and** the weekly cron | Config, token, or permissions issue | Inspect the job log; fix permissions or open an issue — do not keep blindly rerunning |
-
-**Automatic recovery (no action):**
-
-- The **next push to `main`** re-triggers release-please.
-- **Weekly cron** (Mondays 09:00 UTC) re-runs release-please as a fallback when a push-triggered run failed on a flake.
-
-**Manual recovery (pick one):**
-
-1. **Re-run the failed job** — Actions → `release-please` → failed run → **Re-run jobs**.
-2. **CLI rerun** — `gh run rerun <run-id> --failed` (use the failed run id from Actions).
-3. **On-demand refresh** — Actions → `release-please` → **Run workflow** (same as `gh workflow run release-please.yml`).
-
-Do **not** add retry loops to `publish-create-adsk` — npm publish is side-effectful; fail fast and rerun manually per [Later npm releases](#later-npm-releases).
-
-## Optional: publish / update `create-adsk` on npm
-
-Do this when adopters should get a new CLI via `npx create-adsk` (CLI code, vendored `kit-snapshot`, or package metadata changed). Skills-only kit changes that adopters pull via `npx skills` / `create-adsk update` from git do **not** require an npm bump unless the snapshot/CLI should change.
-
-### First time only (bootstrap)
-
-**Done** — `create-adsk@0.1.0` is on the registry (bootstrap placeholder `0.0.0` + Trusted Publisher → `publish-create-adsk.yml`). Smoke: `./scripts/verify-create-adsk-registry.sh --npx`. Details: [`.cursor/plans/create_adsk_npm_first_publish.plan.md`](../.cursor/plans/create_adsk_npm_first_publish.plan.md).
-
-1. Placeholder on registry + Trusted Publisher (`rhyanvargas` / `agentic-development-starter-kit` / `publish-create-adsk.yml`)
-2. Prefer disallowing long-lived publish tokens after OIDC works — [SECURITY.md](../SECURITY.md)
-
-### Later npm releases
-
-1. Land CLI/snapshot changes on `main` (PR + green `tier1`).
-2. Bump `packages/create-adsk/package.json` `version` on `main` (same PR or follow-up).
-3. From a clean `main` checkout matching that version:
-
-```bash
-./scripts/tag-create-adsk-release.sh --push
-# or: git tag -a create-adsk-vX.Y.Z -m "create-adsk vX.Y.Z" && git push origin create-adsk-vX.Y.Z
-```
-
-4. Watch **Actions → publish-create-adsk** (OIDC; no `NPM_TOKEN`).
-5. Verify: `./scripts/verify-create-adsk-registry.sh --npx`
-
-| Artifact                                                                                    | Role                                                   |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [`.github/workflows/publish-create-adsk.yml`](../.github/workflows/publish-create-adsk.yml) | Publish on `create-adsk-v*` tags                       |
-| Tag pattern                                                                                 | `create-adsk-vX.Y.Z` must match `package.json` version |
-
-Optional pack dry-run (no publish): `gh workflow run publish-create-adsk.yml -f dry_run=true`
-
-## Decision guide
-
-| Change                                       | Kit release PR?                     | npm tag?                    |
-| -------------------------------------------- | ----------------------------------- | --------------------------- |
-| Skill / Cursor / docs only                   | When you want a GitHub release note | Usually **no**              |
-| `packages/create-adsk` CLI or `kit-snapshot` | Optional (same PR can be `feat`)    | **Yes**, after version bump |
-| CI / maintainer scripts only                 | Optional                            | **No**                      |
-
-## Bootstrap — first kit public tag (v0.1.0)
-
-Do this **once** before relying on release-please for later kit versions. Manifest and `version.txt` already say `0.1.0` historically; later versions come from merging Release PRs only.
-
-- [ ] Repository / remotes / README URLs correct
-- [ ] `./scripts/sync-adsk.sh self-check` and `./scripts/check-skills-ci.sh --self-test` pass
-- [ ] Branch protection requires **`tier1`**; do **not** require `skills-evals-soft`
-
-## Permissions note
-
-release-please uses `GITHUB_TOKEN` with `contents` + `pull-requests` write. If Release PRs fail to open, allow Actions to create PRs or use a PAT per [release-please-action credentials](https://github.com/googleapis/release-please-action#github-credentials).
-
-## Optional next
-
-- Publish/list on [skills.sh](https://skills.sh) via `npx skills`
-- Tier 2 eval package — `./scripts/run-skill-evals-soft.sh` / [docs/evaluating-skills.md](evaluating-skills.md); paste into [docs/evals/SCORECARD.md](evals/SCORECARD.md)
-- Enterprise adoption docs if targeting large orgs
+The separate [release-please workflow](../.github/workflows/release-please.yml) uses Conventional Commits to maintain [the kit changelog](../CHANGELOG.md) and `version.txt`. Merge its PR to create a GitHub `vX.Y.Z` release. If the PR is stale, run `gh workflow run release-please.yml`. The npm package uses independent `create-adsk-vX.Y.Z` tags.

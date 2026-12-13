@@ -29,6 +29,8 @@ This repository is documentation/templates plus `scripts/sync-adsk.sh`, Tier 1 s
 # Dependency audit:     npm ci && npm audit --audit-level=high
 # create-adsk snapshot: ./scripts/prepare-create-adsk-snapshot.sh
 # create-adsk npm placeholder: ./scripts/npm-bootstrap-create-adsk-placeholder.sh
+# Release preview:     pnpm release:dry (or npm run release:dry)
+# Release tests:       node --test tests/release.test.mjs
 # create-adsk npm tag:       ./scripts/tag-create-adsk-release.sh [--push]
 # create-adsk npm verify:    ./scripts/verify-create-adsk-registry.sh [--npx]
 # release-please refresh:    gh workflow run release-please.yml

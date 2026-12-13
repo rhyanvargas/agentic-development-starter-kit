@@ -46,7 +46,7 @@ echo "Expected registry version: ${expected_version}"
 
 if ! registry_version="$(npm view "${PKG_NAME}@${expected_version}" version 2>/dev/null)"; then
   echo "FAIL: ${PKG_NAME}@${expected_version} not found on npm registry." >&2
-  echo "Run bootstrap first: ./scripts/npm-bootstrap-create-adsk-placeholder.sh" >&2
+  echo "Check the publish workflow and registry connectivity." >&2
   exit 1
 fi
 

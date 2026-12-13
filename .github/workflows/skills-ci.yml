@@ -35,7 +35,7 @@ jobs:
         run: |
           npm run typecheck -w create-adsk
           npm test -w create-adsk
-          node --test tests/fde.test.mjs
+          node --test tests/*.test.mjs
 
       - name: Tier 1 skill gates
         run: ./scripts/check-skills-ci.sh
