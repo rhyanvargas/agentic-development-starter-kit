@@ -5,6 +5,18 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.18.0...v0.19.0) (2026-12-13)
+
+
+### Added
+
+* **FDE Kit:** [Run a two-week pilot](docs/fde/pilot-runbook.md) with a reusable scorecard and handoff prompts. The offline build includes Markdown by default. Optional Word and PDF exports with `--office` require Pandoc and LibreOffice. ([#120](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/120)) ([477b7bf](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/477b7bf6ecc4d3228d550326a66c5aab7f7b2795))
+
+
+### Changed
+
+* organize ADSK guides by task and consolidate onboarding ([#117](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/117)) ([00a9bcf](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/00a9bcf7e72822fe8c9ba809ee2fa28253842f69))
+
 ## [0.18.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.17.0...v0.18.0) (2026-12-13)
 
 
