@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.1](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.0...v0.19.1) (2026-12-14)
+
+
+### Fixed
+
+* **fde:** ship the complete pilot runbook with the skill ([#121](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/121)) ([a129ba2](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/a129ba2ca885d88494837ee8feefedbfa02bd575))
+
 ## [0.19.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.18.0...v0.19.0) (2026-12-13)
 
 
