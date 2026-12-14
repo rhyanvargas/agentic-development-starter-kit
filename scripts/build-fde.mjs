@@ -35,15 +35,16 @@ emit("Guide.md", [
   ...diagrams.map(name => "- [" + name + "](" + name + ")"),
   "The architecture diagram includes proposed integrations. This edition operates locally.",
 ].join("\n\n") + "\n");
-emit("Pilot-Runbook.md", readFileSync(new URL("../docs/fde/pilot-runbook.md", import.meta.url)));
+const pilotPath = "references/pilot-runbook.md";
+const pilot = read(pilotPath);
+emit("Pilot-Runbook.md", pilot);
 if (option === "--office") {
   const temp = mkdtempSync(join(tmpdir(), "fde-export-"));
   try {
     const doc = join(temp, "Pilot-Runbook.docx");
     // Keep each numbered section together without embedding Office markup in GitHub docs.
     const pageBreak = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n';
-    const input = readFileSync(join(output, "Pilot-Runbook.md"), "utf8")
-      .replace(/^## [2-9]\. /gm, pageBreak + "$&");
+    const input = pilot.replace(/^## [2-9]\. /gm, pageBreak + "$&");
     execFileSync("pandoc", ["-f", "gfm+raw_attribute", "-o", doc], { input });
     const profile = pathToFileURL(join(temp, "profile")).href;
     execFileSync("soffice", ["-env:UserInstallation=" + profile, "--headless",
@@ -57,11 +58,11 @@ if (option === "--office") {
 }
 emit("Templates.md", read("references/outputs.md"));
 emit("Readiness.csv", execFileSync(process.execPath, [join(source, "scripts/fde.mjs"), "checklist"]));
-for (const name of ["SKILL.md", "scripts/fde.mjs", "references/records.md", "references/pilot.md", "references/outputs.md",
+for (const name of ["SKILL.md", "scripts/fde.mjs", pilotPath, "references/records.md", "references/outputs.md",
   "assets/readiness.json", "assets/workflow.json", ...diagrams.map(f => "assets/diagrams/" + f)]) {
   const file = "fde-kit/" + name;
   mkdirSync(join(output, file, ".."), { recursive: true });
-  emit(file, read(name));
+  emit(file, name === pilotPath ? pilot : read(name));
 }
 const { version, framework, schema } = workflow;
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: source, encoding: "utf8" }).trim();

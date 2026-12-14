@@ -1,33 +1,45 @@
-# FDE Kit | Pilot
+# FDE Kit quick start
 
-Use the optional `fde` pack to decide what to test next in a customer engagement.
-It installs [fde-kit](../skills/fde-kit/SKILL.md) and leaves profile defaults alone.
-The skill is a local guide. It cannot authorize production, access a customer
-system or determine whether a cited measurement is true.
-
-**Start here:** [Run a two-week pilot](fde/pilot-runbook.md) with a fictional routing example, prompts, a scorecard and handoff criteria.
+Use the optional `fde` pack to guide a customer engagement from discovery to a measured outcome. The [pilot runbook](../skills/fde-kit/references/pilot-runbook.md) travels with the skill and includes a fictional routing experiment, scorecard and handoff criteria. A human owns each phase decision.
 
 ## Install or update
 
-Use create-adsk 0.4.0 or later. Run from the application root on a clean branch.
+Use Git, Node.js 22.12.0 or later, npm and create-adsk 0.4.0 or later. Start on a clean branch in the application root. Choose one path.
+
+**First installation**
 
 ```sh
-# New adopter
 npx create-adsk@latest --profile delivery --yes --packs fde
-
-# Existing adopter, preserving the current profile and pack choices
-npx create-adsk@latest update --packs fde --dry-run
-npx create-adsk@latest update --packs fde
-npx create-adsk@latest status
 ```
 
-Start with a clean branch and review the diff before adopting an update. The
-update command refreshes installed skills and Cursor wiring as usual. It adds
-newly selected packs once. It does not remove other packs, upgrade customer
-records or roll back partially written files if an external installer fails.
-After registration, use ordinary `npx create-adsk@latest update` for refreshes.
-Status checks the first-party skill marker. A missing marker requires a reinstall
-of the skill, since saved selections are not treated as new installs.
+**Existing installation** with `.adsk/config.json`. Inspect the preview before applying the update.
+
+```sh
+npx create-adsk@latest update --packs fde --dry-run
+npx create-adsk@latest update --packs fde
+```
+
+Run `npx create-adsk@latest status` and `git status --short`. Check the selected packs, drift and overlaps. Open `.agents/skills/fde-kit/references/pilot-runbook.md` to verify the full guide is present. Status only checks the skill marker.
+
+Use `npx create-adsk@latest update` for later refreshes. Updates preserve existing pack choices and leave engagement records alone. If the installed skill is missing, reinstall it. Inspect partial writes after installer failures.
+
+**Offline edition.** Open `Pilot-Runbook.md` and use the included `fde-kit` directory for local commands. The record script runs with Node.js 20 or later.
+
+## Start a pilot
+
+Use an approved agent and keep evidence outside the repository. Replace the placeholders before sending. Approval to run a pilot does not authorize deployment or disclosure.
+
+### Kickoff
+
+> Use fde-kit for [organization] and [project]. Confirm the approved record and actual phase. Ask one question at a time. Identify the most important missing evidence, compare a simpler option and propose one reversible test with an owner. Wait for confirmation before editing or advancing. Do not deploy.
+
+### Daily check-in
+
+> Use fde-kit to resume this pilot. What changed, what remains unverified and which uncertainty matters most? Give me one action, its owner and the evidence to collect. Separate my contribution from team work.
+
+### Weekly review
+
+> Use fde-kit for this pilot review. Compare the matched results, failures and tradeoffs. Identify missing controls and unresolved risks. Draft a decision for human review with evidence IDs, owner and follow-up date. Leave unsupported outcomes unknown.
 
 ## Try a synthetic engagement
 
@@ -43,7 +55,7 @@ does not clear a claim for external use.
 | Edit | Source under skills/fde-kit | Check |
 | --- | --- | --- |
 | Phase or evidence requirement | [workflow.json](../skills/fde-kit/assets/workflow.json) | Status and generated guide agree |
-| Pilot procedure | [Runbook](fde/pilot-runbook.md) and [agent guidance](../skills/fde-kit/references/pilot.md) | Review both against the phase definitions and pilot evals |
+| Pilot procedure | [Pilot runbook](../skills/fde-kit/references/pilot-runbook.md) | Check the phase definitions, pilot evals and exported copies |
 | Agent instructions | [SKILL.md](../skills/fde-kit/SKILL.md) | Trigger and output cases in evals |
 | Readiness practices | [readiness.json](../skills/fde-kit/assets/readiness.json) | CSV includes stable IDs and starts unassessed |
 | Brief and handoff format | [outputs.md](../skills/fde-kit/references/outputs.md) | Review the rendered templates |
