@@ -4,11 +4,7 @@ Run commands from the application root on a clean branch with Node.js 22.12.0+, 
 
 ## 1. Install a profile
 
-Run `npx create-adsk@latest` and choose a [profile](../README.md#choose-a-profile). Start with **core** if you are unsure. For a repeatable delivery setup with the optional [FDE pack](fde.md), use this command instead.
-
-```sh
-npx create-adsk@latest --profile delivery --packs fde --yes
-```
+Run `npx create-adsk@latest` and choose a [profile](../README.md#choose-a-profile). Start with **core** if you are unsure. For customer engagements, follow the [FDE setup instructions](fde.md#install-or-update).
 
 Check `.adsk/config.json` for the saved profile and packs. Inspect `.agents/skills/` and, when enabled, `.cursor/commands/` and `.cursor/rules/`. Review and commit the changes together. Run `npx create-adsk@latest --help` for target and scope options.
 
@@ -21,7 +17,7 @@ npx create-adsk@latest status
 git status --short
 ```
 
-To add a pack, append `--packs fde` to both update commands. This keeps the existing selection. [Product discovery](product-value-loop.md) and [engineering methods](engineering-methods.md) are also available. Review the diff and check that project specs and organization rules are intact.
+To add a pack while preserving your selection, see the [FDE example](fde.md#install-or-update). [Product discovery](product-value-loop.md) and [engineering methods](engineering-methods.md) are also available. Review the diff and check that project specs and organization rules are intact.
 
 ## 3. Investigate conflicts
 
