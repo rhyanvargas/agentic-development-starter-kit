@@ -131,10 +131,23 @@ jobs:
           npm publish -w create-adsk --access public --provenance
       - name: Verify published version and source
         run: |
-          for attempt in {1..6}; do
-            if [[ "$(npm view "create-adsk@${TAG#create-adsk-v}" gitHead --prefer-online)" == "$(git rev-parse HEAD)" ]]; then
+          set -euo pipefail
+          package="create-adsk@${TAG#create-adsk-v}"
+          expected=$(git rev-parse HEAD)
+          # Registry metadata can lag a successful publish. Never retry publication here.
+          for attempt in {1..21}; do
+            if actual=$(npm view "$package" gitHead --prefer-online --fetch-retries=0 --fetch-timeout=10000) && [[ -n "$actual" ]]; then
+              if [[ "$actual" != "$expected" ]]; then
+                echo "::error::$package reports $actual, expected $expected"
+                exit 1
+              fi
+              echo "Verified $package at $expected"
               exit 0
             fi
-            sleep 10
+            if (( attempt < 21 )); then
+              echo "Waiting for $package metadata ($attempt/21). Retrying in 15 seconds."
+              sleep 15
+            fi
           done
+          echo "::error::Could not verify $package. Check npm and rerun the failed job before considering a new release."
           exit 1
