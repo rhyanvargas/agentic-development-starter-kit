@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.2](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.1...v0.19.2) (2026-12-14)
+
+
+### Fixed
+
+* **ci:** tolerate delayed npm metadata after publishing ([#124](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/124)) ([5d66bfd](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/5d66bfda0a4dafe7c0c49d6db6af4ebbaa82b088))
+
 ## [0.19.1](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.0...v0.19.1) (2026-12-14)
 
 
