@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.3](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.2...v0.19.3) (2026-12-15)
+
+
+### Changed
+
+* **fde:** consolidate onboarding and remove the obsolete runbook pointer ([#126](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/126)) ([48d5745](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/48d5745bc33cfdb62b9e435ebc35ab5ee5a3da04))
+
 ## [0.19.2](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.1...v0.19.2) (2026-12-14)
 
 
