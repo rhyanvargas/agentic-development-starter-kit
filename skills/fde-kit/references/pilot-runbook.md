@@ -19,6 +19,26 @@ Confirm the organization, project, approved storage, decision owner and current 
 
 Choose the phase that matches the work. Start in **Discover** if the task is unclear, **Define** to agree on targets, **Build** to create a candidate or **Validate** to compare an existing candidate. Record actual rollout evidence in **Deploy** and confirmed outcomes in **Measure**. Never invent earlier decisions to fill a gap.
 
+### P01 | Discover the task
+
+Use this when someone proposes a feature but the problem is unclear. On an existing pilot, revisit only the missing facts. Follow the approved incident process first for live incidents. If access is uncertain, pause real-data work for an authorized review.
+
+Ask one question at a time. Use an approved, non-sensitive example or a fictional walkthrough. Mark assumptions until someone who does the work confirms them.
+
+1. **Find the task.** “Can you walk me through the last time you did this?” Sketch who did what, which system they used and where they waited. If the answer is general, ask what they opened first.
+2. **Find the exception.** “When did you last have to do it differently?” Look for an unwritten rule, missing data or a handoff. Time active work and waiting separately. If approval causes the delay, compare a clearer handoff with building a new search tool. Keep required approvals intact.
+3. **Find the reviewer.** “Who could show us whether this helped?” If the answer is “IT,” ask who can judge whether the answer was correct. Record the outcome reviewer, change approver and support owner separately, even when one person fills multiple roles.
+4. **Agree on a test.** Read the problem back in the user's words. Define the measure, start and end events, observation window and quality limit. Ask what would make the current process worth keeping.
+
+Leave a brief with one confirmed task, a reviewer, a measurement plan and the next owner and date. If any are missing, stay in Discover and request the smallest missing observation. A measurement plan is not a measured baseline. Follow the phase evidence requirements and wait for human confirmation.
+
+**Field references reviewed 2026-12-19.** The prompts and decision rule are ADSK guidance. The sources describe practices and experiences.
+
+- [OpenAI field perspective](https://openai.com/index/forward-deployed-engineering-means/) - connect a domain expert's judgment to the workflow.
+- [AWS FDE service overview](https://aws.amazon.com/professional-services/forward-deployed-engineering/) - map systems, data and unwritten rules.
+- [Palantir engineer account](https://blog.palantir.com/a-day-in-the-life-of-a-palantir-forward-deployed-software-engineer-45ef2de257b1) - work alongside the people using the software.
+- [Microsoft leadership essay](https://commandline.microsoft.com/thinking-about-the-evolution-of-forward-deployed-engineers-over-the-last-24-months/) - consider how deployment conditions affect the design.
+
 ## 2. Create or resume a record
 
 Start in the installed skill directory (normally `.agents/skills/fde-kit`) or the offline edition’s `fde-kit` folder. Use Node.js 20 or later for the local record script. If file access is unavailable, offer a draft in chat and state that it has not been saved.

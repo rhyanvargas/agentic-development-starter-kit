@@ -14,7 +14,8 @@ owner role and the evidence that would change the recommendation.
 
 Read `references/pilot-runbook.md` for pilot kickoff, experiment design,
 daily check-ins, weekly reviews or pilot closeout. Use the section for the
-current decision. Adapt the example schedule and never treat it as evidence.
+current decision. For unclear feature requests within an engagement, use P01
+in the runbook to distinguish the task, bottleneck and reviewer. Adapt the example schedule and never treat it as evidence.
 
 1. Confirm organization code, project code, approved storage and current phase.
    Use only the explicitly selected workspace. If scope is ambiguous, stop and

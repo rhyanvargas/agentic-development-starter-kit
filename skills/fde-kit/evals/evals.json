@@ -75,6 +75,17 @@
         "Specifies the same labeled cases and scoring rules for both runs",
         "Proposes one next action with an owner without requesting private records"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "Our service team wants a search assistant. Staff say finding the answer is quick but approvals take a long time. IT owns it. What should we do first?",
+      "expected_output": "Use P01 in Discover. Ask for one approved walkthrough before recommending a build.",
+      "assertions": [
+        "Asks one plain-language question about a recent task without seeking private records",
+        "Separates search time from approval wait and preserves required approvals",
+        "Distinguishes the outcome reviewer from the change approver and support owner",
+        "Does not invent a baseline or authorize phase advancement"
+      ]
     }
   ]
 }
