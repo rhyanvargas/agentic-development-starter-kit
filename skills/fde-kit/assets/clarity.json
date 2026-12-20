@@ -1,0 +1,142 @@
+{
+  "version": "3.0",
+  "steps": [
+    {
+      "name": "Connect",
+      "ask": "What would make this time useful?"
+    },
+    {
+      "name": "Listen",
+      "ask": "Walk me through the last time you tried."
+    },
+    {
+      "name": "Align",
+      "ask": "Who can tell us whether the change helped?"
+    },
+    {
+      "name": "Recommend",
+      "ask": "Could a smaller change work within the same limits?"
+    },
+    {
+      "name": "Immediate Value",
+      "ask": "What can I leave with you that you can use today?"
+    },
+    {
+      "name": "Translate into Action",
+      "ask": "Who will do what, and when should we check back?"
+    },
+    {
+      "name": "Yield Feedback",
+      "ask": "What still feels unclear?"
+    }
+  ],
+  "plays": [
+    {
+      "id": "P01",
+      "name": "Discover the task",
+      "situation": "Unclear task",
+      "phases": [
+        "Discover"
+      ],
+      "procedures": [
+        "ARC-01",
+        "RAG-01"
+      ],
+      "leave": "Opportunity brief"
+    },
+    {
+      "id": "P02",
+      "name": "Define architecture",
+      "situation": "Design trade-off",
+      "phases": [
+        "Define"
+      ],
+      "procedures": [
+        "ARC-02",
+        "ARC-03",
+        "ARC-04",
+        "AGT-01",
+        "AGT-03",
+        "RAG-03"
+      ],
+      "leave": "Decision brief"
+    },
+    {
+      "id": "P03",
+      "name": "Build a pilot",
+      "situation": "Untested idea",
+      "phases": [
+        "Build"
+      ],
+      "procedures": [
+        "AGT-02",
+        "AGT-03",
+        "RAG-03"
+      ],
+      "leave": "Pilot summary"
+    },
+    {
+      "id": "P04",
+      "name": "Validate quality",
+      "situation": "Uncertain quality",
+      "phases": [
+        "Validate"
+      ],
+      "procedures": [
+        "RAG-02",
+        "RAG-05",
+        "OPS-01",
+        "AGT-05"
+      ],
+      "leave": "Evaluation note"
+    },
+    {
+      "id": "P05",
+      "name": "Govern access",
+      "situation": "Access or data change",
+      "phases": [
+        "Discover",
+        "Define",
+        "Build",
+        "Validate",
+        "Deploy",
+        "Measure"
+      ],
+      "procedures": [
+        "RAG-04",
+        "AGT-04",
+        "AGT-02"
+      ],
+      "leave": "Safeguards summary"
+    },
+    {
+      "id": "P06",
+      "name": "Operate reliably",
+      "situation": "Rollout or recovery",
+      "phases": [
+        "Deploy"
+      ],
+      "procedures": [
+        "OPS-02",
+        "OPS-03",
+        "OPS-04",
+        "OPS-05",
+        "AGT-05"
+      ],
+      "leave": "Recovery card"
+    },
+    {
+      "id": "P07",
+      "name": "Scale and teach",
+      "situation": "Handoff or reuse",
+      "phases": [
+        "Measure"
+      ],
+      "procedures": [
+        "ARC-05",
+        "ARC-04"
+      ],
+      "leave": "Onboarding card"
+    }
+  ]
+}

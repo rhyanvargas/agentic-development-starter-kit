@@ -91,6 +91,8 @@ test("portable pack matches the workflow and manifest", async t => {
   assert.ok(result.missing.includes("baseline"));
   const guide = readFileSync(join(out, "Guide.md"), "utf8");
   assert.ok(guide.includes("(Pilot-Runbook.md)"));
+  assert.ok(guide.includes(renderGuide()));
+  assert.ok(manifest.sha256["fde-kit/scripts/clarity.mjs"]);
   for (const phase of workflow.phases) {
     assert.ok(guide.includes(phase.question));
     for (const field of phase.requires) assert.ok(guide.includes("- [ ] " + field));
@@ -98,4 +100,46 @@ test("portable pack matches the workflow and manifest", async t => {
   for (const [file, expected] of Object.entries(manifest.sha256)) {
     assert.equal(createHash("sha256").update(readFileSync(join(out, file))).digest("hex"), expected);
   }
+});
+
+import { guide, renderGuide, reviewEngagements } from "../skills/fde-kit/scripts/clarity.mjs";
+
+test("CLARITY map is complete and keeps governance cross-phase", () => {
+  assert.equal(guide.steps.map(s => s.name[0]).join(""), "CLARITY");
+  assert.equal(guide.steps[4].name, "Immediate Value");
+  assert.equal(guide.steps[6].name, "Yield Feedback");
+  assert.deepEqual(guide.plays.map(p => p.id), ["P01","P02","P03","P04","P05","P06","P07"]);
+  assert.deepEqual(guide.plays[4].phases, workflow.phases.map(p => p.name));
+  assert.equal(new Set(guide.plays.flatMap(p => p.procedures)).size, 20);
+  for (const p of guide.plays) assert.ok(renderGuide().includes(p.situation));
+});
+
+const example = () => JSON.parse(readFileSync(new URL("../skills/fde-kit/references/clarity.md", import.meta.url), "utf8").split("```json")[1].split("```")[0]);
+const inspect = x => reviewEngagements(x, "demo", "pilot");
+
+test("two commitments remain distinct and no project mutation is needed", () => {
+  const x = example();
+  x.actions.push({ ...x.actions[0], id: "A-2", due: "2028-02-29", owner: "" });
+  const copy = structuredClone(x);
+  assert.deepEqual(inspect(x).gaps, ["A-1: date","A-2: owner"]);
+  assert.deepEqual(x, copy);
+  x.actions[1].id = "A-1";
+  assert.throws(() => inspect(x), /duplicate/);
+  assert.throws(() => inspect({ ...x, org: "other" }), /mismatch/);
+  assert.throws(() => inspect({ ...x, engagements: [] }), /link/);
+});
+
+test("verification, audience review and revocation do not authorize export", () => {
+  const x = example();
+  const status = () => inspect(x).reviews[0].status;
+  assert.equal(status(), "Private");
+  const p = x.permissions[0];
+  Object.assign(p, { permission:"Approved", classification:"Cleared extract", reference:"REF", reviewedOn:"2026-12-19" });
+  assert.equal(status(), "Human review required");
+  p.audience = "";
+  assert.equal(status(), "Private");
+  p.permission = "Revoked";
+  assert.equal(status(), "Revoked");
+  x.activities[0].evidenceId = "";
+  assert.throws(() => inspect(x), /evidence/);
 });

@@ -1,5 +1,7 @@
 # FDE Kit pilot runbook
 
+Use CLARITY at any phase. Choose a play for the uncertainty, ask one question and confirm the next commitment. See the situation map in the offline Guide or the installed skill assets.
+
 Guide one reversible experiment. Adapt the two-week schedule to the project. Ask one question at a time and wait for human confirmation before editing a record or changing phase. At the end, the service owner decides whether to continue, change course or stop. A documented Hold is a valid result.
 
 The example is a fictional support assistant that routes questions to specialists. Use synthetic questions in an approved test environment. Replace the example codes, owners and thresholds. Do not include customer data, credentials or live project records in the kit.

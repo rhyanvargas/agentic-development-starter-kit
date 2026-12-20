@@ -12,6 +12,10 @@ description: >-
 Start with the decision the engineer needs to make. Give one next action, its
 owner role and the evidence that would change the recommendation.
 
+For customer conversations and follow-up, read `references/clarity.md` and
+`assets/clarity.json`. Select one play by situation. Confirm the actual phase
+separately. Keep optional engagement links outside the project record.
+
 Read `references/pilot-runbook.md` for pilot kickoff, experiment design,
 daily check-ins, weekly reviews or pilot closeout. Use the section for the
 current decision. For unclear feature requests within an engagement, use P01

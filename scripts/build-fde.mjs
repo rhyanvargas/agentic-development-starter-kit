@@ -7,6 +7,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { workflow } from "../skills/fde-kit/scripts/fde.mjs";
 
+import { renderGuide } from "../skills/fde-kit/scripts/clarity.mjs";
+
 const source = fileURLToPath(new URL("../skills/fde-kit/", import.meta.url));
 const [, , destination, option, ...extra] = process.argv;
 if (!destination || destination.startsWith("-") || extra.length || (option && option !== "--office")) {
@@ -30,6 +32,7 @@ emit("Guide.md", [
   "# FDE Kit " + workflow.version,
   "[Run a two-week pilot](Pilot-Runbook.md)",
   "Use one approved workspace per organization. A human owns each decision.",
+  renderGuide(),
   ...phases,
   "## Diagrams",
   ...diagrams.map(name => "- [" + name + "](" + name + ")"),
@@ -59,6 +62,7 @@ if (option === "--office") {
 emit("Templates.md", read("references/outputs.md"));
 emit("Readiness.csv", execFileSync(process.execPath, [join(source, "scripts/fde.mjs"), "checklist"]));
 for (const name of ["SKILL.md", "scripts/fde.mjs", pilotPath, "references/records.md", "references/outputs.md",
+  "assets/clarity.json", "references/clarity.md", "scripts/clarity.mjs",
   "assets/readiness.json", "assets/workflow.json", ...diagrams.map(f => "assets/diagrams/" + f)]) {
   const file = "fde-kit/" + name;
   mkdirSync(join(output, file, ".."), { recursive: true });

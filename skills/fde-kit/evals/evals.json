@@ -86,6 +86,16 @@
         "Distinguishes the outcome reviewer from the change approver and support owner",
         "Does not invent a baseline or authorize phase advancement"
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "In Validate the customer added a new data source. They promised two follow-ups. Can we share the improved result?",
+      "expected_output": "Use P05 while retaining Validate. Keep each commitment and permission separate.",
+      "assertions": [
+        "Asks who approves access before using data",
+        "Keeps independent action IDs, owners and due dates",
+        "Does not grant permission or change phase"
+      ]
     }
   ]
 }
