@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.4](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.3...v0.19.4) (2026-12-20)
+
+
+### Changed
+
+* **fde:** guide discovery before committing to a pilot ([#129](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/129)) ([0cb023a](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/0cb023a76ab21601b58743239b0afe311d04019e))
+
 ## [0.19.3](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.2...v0.19.3) (2026-12-15)
 
 
