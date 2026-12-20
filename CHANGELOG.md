@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.19.4](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.3...v0.19.4) (2026-12-20)
 
 
+### Added
+
+* **fde:** Choose a CLARITY play by situation and track commitments separately from project records. The offline guide includes the play map. Existing project records need no migration. ([#131](https://github.com/rhyanvargas/agentic-development-starter-kit/pull/131))
+
 ### Changed
 
 * **fde:** guide discovery before committing to a pilot ([#129](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/129)) ([0cb023a](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/0cb023a76ab21601b58743239b0afe311d04019e))
