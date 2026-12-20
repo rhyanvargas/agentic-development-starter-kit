@@ -23,6 +23,10 @@ Run `npx create-adsk@latest status` and review the Git diff. Status checks the s
 
 **Offline edition** - Open `Pilot-Runbook.md` and run local commands from the included `fde-kit` directory.
 
+## Choose a play
+
+Use the [CLARITY map](../skills/fde-kit/assets/clarity.json) for the conversation and the [optional engagement index](../skills/fde-kit/references/clarity.md) for follow-up. Confirm the actual delivery phase independently. Existing project files need no migration.
+
 ## Start a pilot
 
 Give your approved agent the organization code, project code and approved storage location outside the repository. Keep sensitive evidence in that workspace.

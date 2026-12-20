@@ -86,5 +86,13 @@
   {
     "query": "Write a unit test for a routing function.",
     "should_trigger": false
+  },
+  {
+    "query": "Use CLARITY to resume the customer pilot and check its commitments.",
+    "should_trigger": true
+  },
+  {
+    "query": "Improve the clarity of this job application.",
+    "should_trigger": false
   }
 ]

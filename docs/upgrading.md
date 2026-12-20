@@ -16,6 +16,7 @@ Work from the repository root. Edit first-party skills under `skills/<name>/` an
 | Edit | Source under skills/fde-kit | Check |
 | --- | --- | --- |
 | Phase or evidence requirement | [workflow.json](../skills/fde-kit/assets/workflow.json) | Status and generated guide agree |
+| Conversation and play routing | [clarity.json](../skills/fde-kit/assets/clarity.json) | Rebuild Guide.md, check index examples and review procedure IDs |
 | Pilot procedure | [Pilot runbook](../skills/fde-kit/references/pilot-runbook.md) | Check the phase definitions, pilot evals and exported copies |
 | Agent instructions | [SKILL.md](../skills/fde-kit/SKILL.md) | Trigger and output cases in evals |
 | Readiness practices | [readiness.json](../skills/fde-kit/assets/readiness.json) | CSV includes stable IDs and starts unassessed |
