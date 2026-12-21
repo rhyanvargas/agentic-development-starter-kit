@@ -26,11 +26,11 @@ describe("profiles", () => {
     expect(skills).toContain("pull-request-authoring");
   });
 
-  it("create-article ships on maintainer and skills-only", () => {
+  it.each(["create-article", "diagram-animation"])("%s ships on maintainer and skills-only", (skill) => {
     const profiles = loadProfiles(snapshotRoot());
-    expect(getProfile(profiles, "maintainer").skills).toContain("create-article");
-    expect(getProfile(profiles, "skills-only").skills).toContain("create-article");
-    expect(getProfile(profiles, "core").skills).not.toContain("create-article");
-    expect(getProfile(profiles, "delivery").skills).not.toContain("create-article");
+    expect(getProfile(profiles, "maintainer").skills).toContain(skill);
+    expect(getProfile(profiles, "skills-only").skills).toContain(skill);
+    expect(getProfile(profiles, "core").skills).not.toContain(skill);
+    expect(getProfile(profiles, "delivery").skills).not.toContain(skill);
   });
 });

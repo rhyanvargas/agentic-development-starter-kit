@@ -31,7 +31,7 @@
       "rules": "none"
     },
     "maintainer": {
-      "description": "Full first-party kit including skill authoring, README workflows, and technical-post publishing.",
+      "description": "Full first-party kit including skill authoring, README workflows, technical posts and animated diagrams.",
       "skills": [
         "spec-driven-workflow",
         "solution-architecture",
@@ -41,7 +41,8 @@
         "readme-authoring",
         "supply-chain-gate",
         "pull-request-authoring",
-        "create-article"
+        "create-article",
+        "diagram-animation"
       ],
       "cursor": "commands",
       "rules": "stock"
@@ -57,7 +58,8 @@
         "readme-authoring",
         "supply-chain-gate",
         "pull-request-authoring",
-        "create-article"
+        "create-article",
+        "diagram-animation"
       ],
       "cursor": "none",
       "rules": "none"

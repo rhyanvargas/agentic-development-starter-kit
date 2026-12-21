@@ -15,6 +15,7 @@ Per [agentskills.io](https://agentskills.io/client-implementation/adding-skills-
 | `skills/supply-chain-gate` | Symlink → `../../skills/supply-chain-gate` |
 | `skills/pull-request-authoring` | Symlink → `../../skills/pull-request-authoring` |
 | `skills/create-article` | Symlink → `../../skills/create-article` |
+| `skills/diagram-animation` | Symlink → `../../skills/diagram-animation` |
 
 Refresh discovery links after adding a first-party skill:
 

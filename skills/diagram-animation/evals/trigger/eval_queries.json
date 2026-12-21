@@ -1,0 +1,22 @@
+[
+  {"query":"Make an animated flowchart of order intake and fulfillment for a slide.", "should_trigger":true},
+  {"query":"Animate a packet crossing the API gateway and reaching the orders service.", "should_trigger":true},
+  {"query":"Overlay moving dots on the arrows in this PNG without changing our artwork.", "should_trigger":true},
+  {"query":"My Mermaid decision tree should light up the yes and no routes separately in a GIF.", "should_trigger":true},
+  {"query":"Can you make the return path run backwards in this animated SVG sequence diagram?", "should_trigger":true},
+  {"query":"Show each step of our refund procedure in turn as a looping MP4 diagram.", "should_trigger":true},
+  {"query":"Make an architecture walkthrough like Diagramotion, with timed request arrows.", "should_trigger":true},
+  {"query":"Turn this onboarding swimlane screenshot into a short WebM showing handoffs.", "should_trigger":true},
+  {"query":"Help me animate the arrows on my water cycle illustration.", "should_trigger":true},
+  {"query":"Reveal the CI stages one by one on a diagram for the README.", "should_trigger":true},
+  {"query":"Draw a static flowchart of order intake and fulfillment.", "should_trigger":false},
+  {"query":"Design a resilient API gateway and document the decision in an ADR.", "should_trigger":false},
+  {"query":"Compress a screen recording from MP4 to GIF.", "should_trigger":false},
+  {"query":"Why do my Mermaid decision tree labels overlap? Keep it static.", "should_trigger":false},
+  {"query":"Animate our brand mark with an SVG stroke reveal.", "should_trigger":false},
+  {"query":"Make the checkout button pulse when a request completes.", "should_trigger":false},
+  {"query":"Give me a process to review architecture diagrams before release.", "should_trigger":false},
+  {"query":"Generate a time-lapse line chart of our monthly refund totals.", "should_trigger":false},
+  {"query":"Export a still PNG of our current diagram for a poster.", "should_trigger":false},
+  {"query":"Compare GIF, MP4 and WebM browser support for product videos.", "should_trigger":false}
+]

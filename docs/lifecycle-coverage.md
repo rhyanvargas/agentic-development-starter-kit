@@ -23,6 +23,7 @@ How The Agentic Development Starter Kit maps to enterprise product delivery stag
 | Document (README) | **Core** | First-party `readme-authoring` (+ Cursor `/update-readme`) |
 | Pull requests | **Core (maintainer)** | First-party `pull-request-authoring` (+ Cursor `/create-pr`) — commit-derived PR bodies |
 | Technical posts | **Maintainer** | First-party `create-article` — finished module through outline, draft checks, QA, and the author's written approval |
+| Animated diagrams | **Maintainer / skills-only** | [diagram-animation](../skills/diagram-animation/SKILL.md) — turn a description, SVG or screenshot into a looping diagram. Try “Animate order intake → stock check → ship or backorder as SVG and GIF.” |
 | Secure / supply chain | **Core (maintainer)** | First-party `supply-chain-gate` (+ `/setup-socket`); Dependabot + npm audit + Socket CI |
 
 ## Best workflow (product → delivery)
@@ -47,7 +48,8 @@ ADSK first-party (in this repo)
 ├── readme-authoring         → evidence-grounded README create/update/review
 ├── supply-chain-gate        → Socket / supply-chain PR triage + dependency intake
 ├── pull-request-authoring   → commit-derived GitHub PR title/body (+ `/create-pr`)
-└── create-article           → technical post from finished module to written approval
+├── create-article           → technical post from finished module to written approval
+└── diagram-animation        → editable diagram to animated SVG, GIF, MP4 or WebM
 
 
 Recommended upstream (pinned in recommended-skills.json)
