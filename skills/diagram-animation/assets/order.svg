@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-duration="6" role="img" aria-labelledby="title description"
+     font-family="DejaVu Sans, sans-serif" fill="#18243d">
+  <title id="title">Order routing</title>
+  <desc id="description">Check the stock for an incoming order. If available, ship now. Otherwise place it on backorder. The two routes are alternatives.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#dfe3ed"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="4" markerHeight="4"
+            refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#8894aa"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f7f8fc"/>
+  <rect y="156" width="1280" height="564" fill="url(#dots)"/>
+  <text x="72" y="66" fill="#5d49c6" font-size="17" font-weight="bold" letter-spacing="3">FULFILLMENT</text>
+  <text x="69" y="125" font-size="50" font-weight="bold">Order routing</text>
+  <text x="1208" y="118" text-anchor="end" fill="#536179" font-size="21">One order, two possible routes</text>
+  <path d="M72 156H1208" stroke="#d9deea" stroke-width="2"/>
+
+  <!-- Keep the topology visible even if the viewer disables animation. -->
+  <g fill="none" stroke="#8894aa" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M332 430H477"/>
+    <path d="M720 430H760Q784 430 784 406V314Q784 290 808 290H940"/>
+    <path d="M720 430H760Q784 430 784 454V546Q784 570 808 570H940"/>
+  </g>
+  <g stroke-width="16">
+    <path d="M332 430H474" stroke="#6248dc" data-motion="flow 0.4 1.6"/>
+    <path d="M720 430H760Q784 430 784 406V314Q784 290 808 290H938" stroke="#008368" data-motion="flow 2 3.2"/>
+    <path d="M720 430H760Q784 430 784 454V546Q784 570 808 570H938" stroke="#ce541f" data-motion="flow 3.9 5.1"/>
+  </g>
+  <g text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="854" y="269" fill="#006b54">Yes</text>
+    <text x="854" y="549" fill="#aa4013">No</text>
+  </g>
+  <g stroke-width="3">
+    <rect x="72" y="342" width="260" height="176" rx="24" fill="#fff" stroke="#cec7f6"/>
+    <path d="M600 310L720 430L600 550L480 430Z" fill="#edeaff" stroke="#7563d9"/>
+    <rect x="944" y="202" width="264" height="176" rx="24" fill="#e0f7ef" stroke="#84cbb8"/>
+    <rect x="944" y="482" width="264" height="176" rx="24" fill="#fff0e3" stroke="#f2b793"/>
+  </g>
+  <g fill="none" stroke-width="7">
+    <rect x="72" y="342" width="260" height="176" rx="24" stroke="#6248dc" data-motion="pulse 0 1"/>
+    <path d="M600 310L720 430L600 550L480 430Z" stroke="#6248dc" data-motion="pulse 1.25 2.5"/>
+    <rect x="944" y="202" width="264" height="176" rx="24" stroke="#008368" data-motion="pulse 2.9 3.95"/>
+    <rect x="944" y="482" width="264" height="176" rx="24" stroke="#ce541f" data-motion="pulse 4.8 6"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M179 384L202 373L225 384V410L202 422L179 410ZM179 384L202 396L225 384M202 396V422M190 379L213 390" stroke="#6248dc"/>
+    <path d="M1053 256L1070 273L1100 240" stroke="#007259"/>
+    <g stroke="#b74615">
+      <circle cx="1076" cy="538" r="22"/>
+      <path d="M1076 524V538L1087 545"/>
+    </g>
+  </g>
+  <g font-size="26" font-weight="bold" text-anchor="middle">
+    <text x="202" y="470">New order</text>
+    <text x="600" y="439">In stock?</text>
+    <text x="1076" y="330" fill="#005b47">Ship now</text>
+    <text x="1076" y="610" fill="#94360e">Backorder</text>
+  </g>
+</svg>

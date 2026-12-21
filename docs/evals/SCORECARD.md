@@ -19,6 +19,7 @@ Scoring axes (1–5): **Fit** (lifecycle value), **Portability**, **Clarity**, *
 | `pull-request-authoring` | 5 | 5 | 5 | 5 | 5 (Tier 2 iter 3) | **Keep** | Conventional Commits PR title/body via `gh` |
 | `supply-chain-gate` | 5 | 5 | 5 | 5 | 5 (Tier 2 iter 4) | **Keep** | Socket / dependency merge triage; policy-cite requirement landed |
 | `create-article` | 4 | 4 | 5 | 5 (in-repo; no `scripts/`; style-guide location is a placeholder) | 4 (harness ready) | **Keep (maintainer / skills-only)** | Technical post from a finished module through QA and written approval. rhyan.dev series, palette, and CMS are a labeled worked example. Axes set when the skill was added. No Tier 2 pass rate yet. |
+| `diagram-animation` | 4 | 4 | 5 | 5 (in-repo scripts and renderer tests) | 5 (Tier 2 iter 1) | **Keep (maintainer / skills-only)** | SVG uses Python's standard library; optional video and GIF export needs Playwright, Chromium and FFmpeg. |
 
 ### How to interpret “Eval readiness”
 
@@ -48,6 +49,9 @@ Adopters deciding keep/optional/replace: use the published table below; re-run o
 | `skill-optimizer` | 3 | 1.0 (15/15) | 0.667 (10/15) | +0.333 | n/a | keep |
 | `spec-driven-workflow` | 3 | 1.0 (27/27) | 0.926 (25/27) | +0.074 | n/a | keep |
 | `supply-chain-gate` | 4 | 1.0 (13/13) | 0.692 (9/13) | +0.308 | n/a | keep |
+| `diagram-animation` | 1 | 1.0 | 0.8333 | +0.1667 | not captured | keep |
+
+`diagram-animation` (2026-12-21): blind `gpt-5.6-sol` grading of four text-only cases, canary failed as expected. Rates are the mean across cases (10/10 vs 8/10 assertions). Both differences came from screenshot overlay and loop verification in case 2. These scores do not measure rendered visual quality.
 
 ## Recommended upstream (not vendored)
 

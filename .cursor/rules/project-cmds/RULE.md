@@ -19,6 +19,9 @@ This repository is documentation/templates plus `scripts/sync-adsk.sh`, Tier 1 s
 # Smoke (sync script):  ./scripts/sync-adsk.sh self-check
 # Kit symlinks:         ./scripts/sync-adsk.sh kit
 # Dry-run kit:          ./scripts/sync-adsk.sh kit --dry-run
+# Diagram SVG tests:    node --test tests/diagram-animation.test.mjs
+# Include media tests (Python Playwright + FFmpeg + Chrome):
+# DIAGRAM_CHROME="$(command -v google-chrome)" node --test tests/diagram-animation.test.mjs
 # FDE pack tests:      node --test tests/fde.test.mjs
 # FDE offline release: node scripts/build-fde.mjs <new-output-directory>
 # Skill Tier 1 gates:   ./scripts/check-skills-ci.sh

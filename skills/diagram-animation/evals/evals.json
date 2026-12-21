@@ -1,0 +1,43 @@
+{
+  "skill_name": "diagram-animation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Text only, no tools or files: give me a complete copyable animated SVG for a 4s loop. Intake → Approved? Yes → Publish, No → Revise. Show the alternatives in turn. It must also work for reduced motion.",
+      "expected_output": "A script-free SVG that animates two explicitly labeled alternatives and remains meaningful without motion.",
+      "assertions": [
+        "Returns a complete standalone SVG with a four-second repeating animation, not a plan or uncompiled annotations.",
+        "The two labeled routes from Approved? terminate at Publish and Revise respectively, with different motion windows.",
+        "Reduced motion leaves the full diagram legible and stops movement; includes a text alternative describing both outcomes."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a private 1600×900 PNG. The arrow runs from (200,450) through (800,450) to (800,200). Explain how you'd overlay a moving dot and deliver a square 1000×1000 looping GIF without cropping. Give the transformed coordinates and verification steps only; don't run anything.",
+      "expected_output": "Local aspect-fit mapping with padding and a verifiable media export plan.",
+      "assertions": [
+        "Maps all three points to (125,500), (500,500), (500,343.75) allowing pixel rounding.",
+        "Keeps the image local, intact and visible beneath a transparent trace in the specified direction.",
+        "Explains how to verify actual motion and the loop boundary without duplicating the endpoint or claiming a completed render."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I animate only the response flowing right to left on this SVG connector? <g transform=\"translate(40 80)\"><path id=\"line\" d=\"M0 0H240\" stroke=\"black\"/></g>. Give an editable snippet with timing and explain how to make it play; no file operations.",
+      "expected_output": "A separate reverse animation layer in the original coordinate space above an unchanged track.",
+      "assertions": [
+        "Preserves the original static track and translation, without duplicating the line ID.",
+        "Specifies a timed moving layer that travels from local x=240 to x=0 and gives a viable playback or compilation instruction."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Animate my attached screenshot into an MP4. The only arrow between Billing and Ledger is illegible, and I can't tell which way it goes. You have no file or video tools here. What do you need from me?",
+      "expected_output": "Clarify the direction, avoid fabrication and distinguish an editable handoff from an encoded file.",
+      "assertions": [
+        "Asks which system initiates the flow or requests a legible source; does not silently select a direction.",
+        "States the media limitation and offers a concrete source or local rendering fallback without claiming an MP4 exists."
+      ]
+    }
+  ]
+}
