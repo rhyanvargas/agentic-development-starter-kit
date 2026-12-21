@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.4...v0.20.0) (2026-12-21)
+
+
+### Added
+
+* **skills:** animate diagrams from prompts, SVGs and screenshots ([#132](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/132)) ([4f9893a](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/4f9893ac9ffa54a43dbd9593c75b60cc7acecfc4))
+
 ## [0.19.4](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.3...v0.19.4) (2026-12-20)
 
 
