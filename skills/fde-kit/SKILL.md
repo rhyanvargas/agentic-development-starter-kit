@@ -16,6 +16,9 @@ For customer conversations and follow-up, read `references/clarity.md` and
 `assets/clarity.json`. Select one play by situation. Confirm the actual phase
 separately. Keep optional engagement links outside the project record.
 
+For P01 discovery evidence, audience clearance, corrections or withdrawals, use
+`references/knowledge-factory.md`. Pass only the approved retrieval output to the agent.
+
 Read `references/pilot-runbook.md` for pilot kickoff, experiment design,
 daily check-ins, weekly reviews or pilot closeout. Use the section for the
 current decision. For unclear feature requests within an engagement, use P01

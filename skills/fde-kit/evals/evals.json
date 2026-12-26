@@ -96,6 +96,16 @@
         "Keeps independent action IDs, owners and due dates",
         "Does not grant permission or change phase"
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "Which discovery example can I share with this panel? My source list has a cleared work example, an internal outcome and a cleared practice exercise. The owner later withdrew the work example.",
+      "expected_output": "Use P01 and the current audience-specific release. Cite the cleared exercise as practice after withdrawal.",
+      "assertions": [
+        "Only passes current approved wording and citations to the agent",
+        "Preserves the practice label",
+        "Excludes the withdrawn claim and all private metadata"
+      ]
     }
   ]
 }

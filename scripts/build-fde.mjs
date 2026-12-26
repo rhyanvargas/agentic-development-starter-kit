@@ -63,6 +63,7 @@ emit("Templates.md", read("references/outputs.md"));
 emit("Readiness.csv", execFileSync(process.execPath, [join(source, "scripts/fde.mjs"), "checklist"]));
 for (const name of ["SKILL.md", "scripts/fde.mjs", pilotPath, "references/records.md", "references/outputs.md",
   "assets/clarity.json", "references/clarity.md", "scripts/clarity.mjs",
+  "references/knowledge-factory.md", "scripts/knowledge.mjs",
   "assets/readiness.json", "assets/workflow.json", ...diagrams.map(f => "assets/diagrams/" + f)]) {
   const file = "fde-kit/" + name;
   mkdirSync(join(output, file, ".."), { recursive: true });
