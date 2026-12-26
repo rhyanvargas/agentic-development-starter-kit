@@ -106,7 +106,7 @@ import { guide, renderGuide, reviewEngagements } from "../skills/fde-kit/scripts
 
 test("CLARITY map is complete and keeps governance cross-phase", () => {
   assert.equal(guide.steps.map(s => s.name[0]).join(""), "CLARITY");
-  assert.equal(guide.steps[4].name, "Immediate Value");
+  assert.equal(guide.steps[4].name, "Increase Value");
   assert.equal(guide.steps[6].name, "Yield Feedback");
   assert.deepEqual(guide.plays.map(p => p.id), ["P01","P02","P03","P04","P05","P06","P07"]);
   assert.deepEqual(guide.plays[4].phases, workflow.phases.map(p => p.name));
@@ -142,4 +142,61 @@ test("verification, audience review and revocation do not authorize export", () 
   assert.equal(status(), "Revoked");
   x.activities[0].evidenceId = "";
   assert.throws(() => inspect(x), /evidence/);
+});
+
+import { runFactory } from "../skills/fde-kit/scripts/knowledge.mjs";
+
+test("discovery retrieval releases only current, verified, audience-cleared wording", t => {
+  const temp = mkdtempSync(join(tmpdir(), "knowledge-"));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const dir = join(temp, "private");
+  const act = (operation, input) => runFactory(dir, operation, input);
+  act("init");
+  const source = { source:"interview", version:"1", owner:"curator", locator:"demo://private-source" };
+  act("register", source);
+  const approval = (claim, wording) => ({claim, wording, audience:"panel", reviewer:"owner",
+    reference:"private-approval", citation:"https://example.org/" + claim, expires:"2099-01-01"});
+  const query = (audience="panel") => act("retrieve", {audience,play:"P01"});
+  for (const [claim,kind,wording] of [
+    ["work","Work contribution","Mapped a workflow."], ["secret","Measured outcome","Private fixture."],
+    ["lab","Practice","Simulated an interview."]]) {
+    act("propose", {...source,claim,kind,wording,play:"P01"});
+    assert.throws(() => act("approve",approval(claim,wording)), /verified/);
+    act("verify", {claim,reviewer:"verifier",reference:"private-review"});
+    if (claim !== "secret") act("approve",approval(claim,wording));
+  }
+  assert.deepEqual(query(), [
+    {kind:"Practice", wording:"Simulated an interview.",citation:"https://example.org/lab"},
+    {kind:"Work contribution", wording:"Mapped a workflow.",citation:"https://example.org/work"}]);
+  assert.deepEqual(query("other"), []);
+  const work = approval("work","Mapped a workflow.");
+  assert.throws(() => act("approve",{...work,wording:"Changed claim."}), /differs/);
+  act("approve",{...work,audience:"archive",expires:"2000-01-01"});
+  assert.deepEqual(query("archive"), []);
+  act("withdraw",work);
+  assert.deepEqual(query().map(x=>x.kind), ["Practice"]);
+  act("flag",{claim:"lab",reason:"Correction requested"});
+  assert.deepEqual(query(), []);
+  act("approve",work);
+  assert.throws(() => act("register",{...source,version:"2",replaces:"outdated"}), /mismatch/);
+  assert.equal(query().length,1);
+  act("register",{...source,version:"2",replaces:"1"});
+  assert.deepEqual(query(), []);
+  assert.throws(() => act("register",{...source,replaces:"2"}));
+  assert.deepEqual(query(), []);
+});
+
+test("portable Knowledge Factory runs both retrievals in the documented P01 exercise", t => {
+  const top = mkdtempSync(join(tmpdir(), "knowledge-pack-"));
+  t.after(() => rmSync(top, { recursive: true, force: true }));
+  const out = join(top, "pack");
+  execFileSync(process.execPath,[fileURLToPath(new URL("../scripts/build-fde.mjs",import.meta.url)),out]);
+  const kit = join(out,"fde-kit");
+  const guide = readFileSync(join(kit,"references/knowledge-factory.md"),"utf8");
+  const shell = guide.split("```sh\n")[1].split("```")[0];
+  const lines = execFileSync("sh",["-eu"],{input:shell,cwd:kit,encoding:"utf8",
+    env:{...process.env,TMPDIR:top},stdio:["pipe","pipe","pipe"]}).trim().split("\n").map(line=>JSON.parse(line));
+  assert.equal(lines.length,2);
+  assert.equal(lines[0][0].kind,"Practice");
+  assert.deepEqual(lines[1],[]);
 });
