@@ -41,6 +41,7 @@ This repository is documentation/templates plus `scripts/sync-adsk.sh`, Tier 1 s
 # create-adsk build:    npm run build -w create-adsk
 # create-adsk typecheck:npm run typecheck -w create-adsk
 # Build:                npm run build -w create-adsk
+# Knowledge Factory pilot: node --test --test-name-pattern="Knowledge Factory|discovery retrieval" tests/fde.test.mjs
 # FDE check: node --test tests/fde.test.mjs && ./scripts/check-skills-ci.sh skills/fde-kit
 # Test:                 ./scripts/sync-adsk.sh self-check && ./scripts/check-skills-ci.sh --self-test && ./scripts/run-skill-evals-soft.sh --self-test && npm test -w create-adsk
 # Lint:                 n/a
