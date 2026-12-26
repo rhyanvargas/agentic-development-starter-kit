@@ -1,0 +1,40 @@
+{
+  "artifact": "One-page request handoff flyer",
+  "audience": "New intake staff",
+  "purpose": "Identify who acts next",
+  "communicationApproach": "visual_storytelling",
+  "selection": "explicit",
+  "rationale": "Showing the same request twice isolates the change in responsibility.",
+  "contentFlow": "Start with the unassigned request, follow its assignment, read who acts next.",
+  "story": {
+    "subject": "Request R17",
+    "stakes": "Who owns the next step?",
+    "takeaway": "After assignment, the reviewer is responsible for the next step.",
+    "structure": "before_after",
+    "continuity": "Repeat the R17 label and align the owner fields.",
+    "equivalent": "Example R17 starts unassigned. A reviewer takes ownership and acts next.",
+    "moments": {
+      "context": {
+        "location": "First panel",
+        "visual": "R17, Owner: Unassigned",
+        "meaning": "The queue has no assigned reviewer for R17.",
+        "cue": "Headline asks who acts next.",
+        "basis": "Illustrative training scenario, not operational data."
+      },
+      "reveal": {
+        "location": "Second panel",
+        "visual": "R17, Owner: Reviewer",
+        "meaning": "The owner field has changed.",
+        "cue": "Labeled handoff arrow and repeated ID.",
+        "basis": "Illustrative training scenario, not operational data."
+      },
+      "consequence": {
+        "location": "Second panel",
+        "visual": "Reviewer label beside the next-step caption",
+        "meaning": "The reviewer acts next.",
+        "cue": "Caption directly below the owner field.",
+        "basis": "Illustrative training scenario, not operational data."
+      }
+    }
+  }
+}

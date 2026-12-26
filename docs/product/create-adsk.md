@@ -6,6 +6,7 @@ The [CLI](../../packages/create-adsk/) applies a shared workflow to an existing 
 
 1. Offer one [profile](profiles-and-packs.md) and opt-in packs. Keep arbitrary skill discovery and global search in the skills CLI.
 2. Read defaults from [profiles.json](../../profiles.json). Resolve pack entry IDs through [recommended-skills.json](../../recommended-skills.json). Keep packs off by default.
+   The [design-system pack](../design-system.md) adds reverse-design only when selected and leaves profile defaults unchanged.
 3. Use the bundled snapshot for Cursor files. Respect the selected profile. With `skills-only`, leave Cursor files untouched.
 4. Save the profile, scope, kit reference, integration modes and selected pack IDs in `.adsk/config.json`. Preserve existing selections when adding packs.
 5. Support preview, update, status and overlap inspection. Protect project-owned rules and provide [recovery guidance](../using-adsk.md#3-investigate-conflicts).

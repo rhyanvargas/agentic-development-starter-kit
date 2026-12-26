@@ -22,6 +22,9 @@ This repository is documentation/templates plus `scripts/sync-adsk.sh`, Tier 1 s
 # Diagram SVG tests:    node --test tests/diagram-animation.test.mjs
 # Include media tests (Python Playwright + FFmpeg + Chrome):
 # DIAGRAM_CHROME="$(command -v google-chrome)" node --test tests/diagram-animation.test.mjs
+# Design pack tests:   node --test tests/design-system.test.mjs
+# Design plugin build: node scripts/build-design-system.mjs ../adsk-design
+# Design skill checks: ./scripts/check-skills-ci.sh skills/reverse-design
 # FDE pack tests:      node --test tests/fde.test.mjs
 # FDE offline release: node scripts/build-fde.mjs <new-output-directory>
 # Skill Tier 1 gates:   ./scripts/check-skills-ci.sh

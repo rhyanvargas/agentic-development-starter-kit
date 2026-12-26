@@ -26,7 +26,7 @@ In Cursor, try `/draft-spec "Let users export filtered results as CSV"`. In anot
 | `maintainer` | You write skills and documentation or maintain shared rules. |
 | `skills-only` | You want first-party skills without Cursor files. |
 
-Optional packs cover [customer delivery and evidence (FDE)](docs/fde.md), [product discovery](docs/product-value-loop.md) and [testing and debugging](docs/engineering-methods.md).
+Optional packs cover [visual design and storytelling](docs/design-system.md), [customer delivery and evidence (FDE)](docs/fde.md), [product discovery](docs/product-value-loop.md) and [testing and debugging](docs/engineering-methods.md).
 
 ## Update an existing installation
 

@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resolved communication plan for a single output",
+  "type": "object",
+  "properties": {
+    "artifact": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "audience": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "communicationApproach": {
+      "enum": [
+        "visual_storytelling",
+        "direct",
+        "steps",
+        "comparison",
+        "exploration",
+        "preserve"
+      ]
+    },
+    "selection": {
+      "enum": [
+        "explicit",
+        "inferred",
+        "delegated"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contentFlow": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "story": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stakes": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "takeaway": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "structure": {
+          "enum": [
+            "before_after",
+            "journey",
+            "problem_response",
+            "evidence_insight",
+            "spatial",
+            "single_scene",
+            "reader_led",
+            "other"
+          ]
+        },
+        "continuity": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "equivalent": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "moments": {
+          "type": "object",
+          "properties": {
+            "context": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "visual": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "meaning": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "cue": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "basis": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "location",
+                "visual",
+                "meaning",
+                "cue",
+                "basis"
+              ]
+            },
+            "reveal": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "visual": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "meaning": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "cue": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "basis": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "location",
+                "visual",
+                "meaning",
+                "cue",
+                "basis"
+              ]
+            },
+            "consequence": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "visual": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "meaning": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "cue": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "basis": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "location",
+                "visual",
+                "meaning",
+                "cue",
+                "basis"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "context",
+            "reveal",
+            "consequence"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "stakes",
+        "takeaway",
+        "structure",
+        "continuity",
+        "equivalent",
+        "moments"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "artifact",
+    "audience",
+    "purpose",
+    "communicationApproach",
+    "selection",
+    "rationale",
+    "contentFlow"
+  ],
+  "if": {
+    "properties": {
+      "communicationApproach": {
+        "const": "visual_storytelling"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "story"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "story"
+      ]
+    }
+  }
+}

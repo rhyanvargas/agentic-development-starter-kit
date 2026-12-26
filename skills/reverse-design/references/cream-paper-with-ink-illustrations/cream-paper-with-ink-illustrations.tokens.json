@@ -1,0 +1,1526 @@
+{
+  "$description": "Cream Paper with Ink Illustrations homepage, 2026-12-24. Independent extraction. Role names are editorial. Fluid sizes are snapshots, see recipes.css for continuous rules.",
+  "base": {
+    "color": {
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196078,
+            0.090196078,
+            0.074509804
+          ],
+          "hex": "#171713",
+          "alpha": 1.0
+        },
+        "$description": "Primary text, outlines and reversed surfaces. Declared as --ink."
+      },
+      "paper": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.952941176,
+            0.941176471,
+            0.901960784
+          ],
+          "hex": "#F3F0E6",
+          "alpha": 1.0
+        },
+        "$description": "Page background. Declared as --paper."
+      },
+      "paper-deep": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.91372549,
+            0.898039216,
+            0.847058824
+          ],
+          "hex": "#E9E5D8",
+          "alpha": 1.0
+        },
+        "$description": "Quiet secondary fill. Declared as --paper-deep."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.384313725,
+            0.380392157,
+            0.352941176
+          ],
+          "hex": "#62615A",
+          "alpha": 1.0
+        },
+        "$description": "Long-form descriptions. Declared as --muted."
+      },
+      "line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196078,
+            0.090196078,
+            0.074509804
+          ],
+          "hex": "#171713",
+          "alpha": 0.180392157
+        },
+        "$description": "Hairline divider. Declared as --line."
+      },
+      "yellow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.952941176,
+            0.784313725,
+            0.258823529
+          ],
+          "hex": "#F3C842",
+          "alpha": 1.0
+        },
+        "$description": "Action offset and feature fill. Declared as --yellow."
+      },
+      "blue": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.603921569,
+            0.82745098,
+            0.866666667
+          ],
+          "hex": "#9AD3DD",
+          "alpha": 1.0
+        },
+        "$description": "Secondary blue variable. Declared as --blue."
+      },
+      "card": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.992156863,
+            0.97254902
+          ],
+          "hex": "#FFFDF8",
+          "alpha": 1.0
+        },
+        "$description": "Card and diagram paper. Declared as --card."
+      },
+      "ice-tint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.968627451,
+            0.960784314,
+            0.941176471
+          ],
+          "hex": "#F7F5F0",
+          "alpha": 1.0
+        },
+        "$description": "Inset art surface. Declared as --ice-tint."
+      },
+      "plate": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.933333333,
+            0.921568627,
+            0.894117647
+          ],
+          "hex": "#EEEBE4",
+          "alpha": 1.0
+        },
+        "$description": "Resource strip. Declared as --plate."
+      },
+      "shadow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.909803922,
+            0.894117647,
+            0.850980392
+          ],
+          "hex": "#E8E4D9",
+          "alpha": 1.0
+        },
+        "$description": "Card offset. Declared as --shadow."
+      },
+      "feed": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.584313725,
+            0.42745098,
+            0.0
+          ],
+          "hex": "#956D00",
+          "alpha": 1.0
+        },
+        "$description": "Intake path. Declared as --feed."
+      },
+      "read": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.184313725,
+            0.498039216,
+            0.560784314
+          ],
+          "hex": "#2F7F8F",
+          "alpha": 1.0
+        },
+        "$description": "Retrieval path. Declared as --read."
+      },
+      "run": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.729411765,
+            0.341176471,
+            0.219607843
+          ],
+          "hex": "#BA5738",
+          "alpha": 1.0
+        },
+        "$description": "Execution path. Declared as --run."
+      },
+      "learn": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.431372549,
+            0.309803922,
+            0.639215686
+          ],
+          "hex": "#6E4FA3",
+          "alpha": 1.0
+        },
+        "$description": "Feedback path. Declared as --learn."
+      },
+      "water": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.525490196,
+            0.784313725,
+            0.831372549
+          ],
+          "hex": "#86C8D4",
+          "alpha": 1.0
+        },
+        "$description": "Upper water. Declared as --water."
+      },
+      "lavender": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.862745098,
+            0.803921569,
+            0.933333333
+          ],
+          "hex": "#DCCDEE",
+          "alpha": 1.0
+        },
+        "$description": "Diagram insert. Declared as --lavender."
+      },
+      "peach": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.956862745,
+            0.788235294,
+            0.71372549
+          ],
+          "hex": "#F4C9B6",
+          "alpha": 1.0
+        },
+        "$description": "Diagram insert. Declared as --peach."
+      },
+      "sky": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.749019608,
+            0.890196078,
+            0.917647059
+          ],
+          "hex": "#BFE3EA",
+          "alpha": 1.0
+        },
+        "$description": "Diagram insert. Declared as --sky."
+      },
+      "lead": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.22745098,
+            0.223529412,
+            0.203921569
+          ],
+          "hex": "#3A3934",
+          "alpha": 1.0
+        },
+        "$description": "Lead and legend text. Observed literal."
+      },
+      "copy": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.290196078,
+            0.28627451,
+            0.262745098
+          ],
+          "hex": "#4A4943",
+          "alpha": 1.0
+        },
+        "$description": "Card text. Observed literal."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.619607843,
+            0.439215686,
+            0.0
+          ],
+          "hex": "#9E7000",
+          "alpha": 1.0
+        },
+        "$description": "Keyboard outline. Observed literal."
+      },
+      "white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#FFFFFF",
+          "alpha": 1.0
+        },
+        "$description": "Badge numerals. Observed literal."
+      },
+      "depth": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.423529412,
+            0.701960784,
+            0.764705882
+          ],
+          "hex": "#6CB3C3",
+          "alpha": 1.0
+        },
+        "$description": "Lower water. Observed literal."
+      },
+      "fine": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196078,
+            0.090196078,
+            0.074509804
+          ],
+          "hex": "#171713",
+          "alpha": 0.141176471
+        },
+        "$description": "Inset rule. Observed literal."
+      },
+      "chip": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196078,
+            0.090196078,
+            0.074509804
+          ],
+          "hex": "#171713",
+          "alpha": 0.4
+        },
+        "$description": "Chip border. Observed literal."
+      },
+      "wash": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.090196078,
+            0.090196078,
+            0.074509804
+          ],
+          "hex": "#171713",
+          "alpha": 0.050980392
+        },
+        "$description": "Legend hover. Observed literal."
+      }
+    },
+    "size": {
+      "p1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p1_5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p5": {
+        "$type": "dimension",
+        "$value": {
+          "value": 5,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p7": {
+        "$type": "dimension",
+        "$value": {
+          "value": 7,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p10": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p11": {
+        "$type": "dimension",
+        "$value": {
+          "value": 11,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p13": {
+        "$type": "dimension",
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p14": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p15": {
+        "$type": "dimension",
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p18": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p19": {
+        "$type": "dimension",
+        "$value": {
+          "value": 19,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p22": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p26": {
+        "$type": "dimension",
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p28": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p30": {
+        "$type": "dimension",
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p34": {
+        "$type": "dimension",
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p36": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p38": {
+        "$type": "dimension",
+        "$value": {
+          "value": 38,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p40": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p44": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p52": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p64": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p88": {
+        "$type": "dimension",
+        "$value": {
+          "value": 88,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p140": {
+        "$type": "dimension",
+        "$value": {
+          "value": 140,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p480": {
+        "$type": "dimension",
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p720": {
+        "$type": "dimension",
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      },
+      "p1280": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        },
+        "$description": "Observed CSS pixels. This is a vocabulary, not a required grid."
+      }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": [
+          "Geist",
+          "Arial",
+          "Helvetica",
+          "sans-serif"
+        ],
+        "$description": "Geist variable. Generic fallback stack for consumers."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "Geist Mono",
+          "monospace"
+        ],
+        "$description": "Declared companion. Main interface uses Geist."
+      }
+    }
+  },
+  "role": {
+    "color": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{base.color.paper}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{base.color.card}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "inset": {
+        "$type": "color",
+        "$value": "{base.color.ice-tint}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "rail": {
+        "$type": "color",
+        "$value": "{base.color.plate}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{base.color.ink}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{base.color.muted}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "lead": {
+        "$type": "color",
+        "$value": "{base.color.lead}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "body": {
+        "$type": "color",
+        "$value": "{base.color.copy}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "outline": {
+        "$type": "color",
+        "$value": "{base.color.ink}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{base.color.line}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{base.color.yellow}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{base.color.focus}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{base.color.paper}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "numeral": {
+        "$type": "color",
+        "$value": "{base.color.white}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "feed": {
+        "$type": "color",
+        "$value": "{base.color.feed}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "read": {
+        "$type": "color",
+        "$value": "{base.color.read}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "run": {
+        "$type": "color",
+        "$value": "{base.color.run}",
+        "$description": "Inferred role from homepage usage."
+      },
+      "learn": {
+        "$type": "color",
+        "$value": "{base.color.learn}",
+        "$description": "Inferred role from homepage usage."
+      }
+    },
+    "size": {
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{base.size.p32}",
+        "$description": "Observed layout or control dimension."
+      },
+      "gutter-small": {
+        "$type": "dimension",
+        "$value": "{base.size.p19}",
+        "$description": "Observed layout or control dimension."
+      },
+      "shell-max": {
+        "$type": "dimension",
+        "$value": "{base.size.p1280}",
+        "$description": "Observed layout or control dimension."
+      },
+      "section-min": {
+        "$type": "dimension",
+        "$value": "{base.size.p88}",
+        "$description": "Observed layout or control dimension."
+      },
+      "section-max": {
+        "$type": "dimension",
+        "$value": "{base.size.p140}",
+        "$description": "Observed layout or control dimension."
+      },
+      "border": {
+        "$type": "dimension",
+        "$value": "{base.size.p1_5}",
+        "$description": "Observed layout or control dimension."
+      },
+      "hairline": {
+        "$type": "dimension",
+        "$value": "{base.size.p1}",
+        "$description": "Observed layout or control dimension."
+      },
+      "corner": {
+        "$type": "dimension",
+        "$value": "{base.size.p6}",
+        "$description": "Observed layout or control dimension."
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": "{base.size.p3}",
+        "$description": "Observed layout or control dimension."
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{base.size.p4}",
+        "$description": "Observed layout or control dimension."
+      },
+      "gap-min": {
+        "$type": "dimension",
+        "$value": "{base.size.p18}",
+        "$description": "Observed layout or control dimension."
+      },
+      "gap-max": {
+        "$type": "dimension",
+        "$value": "{base.size.p28}",
+        "$description": "Observed layout or control dimension."
+      }
+    },
+    "breakpoint": {
+      "legend-single-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 380,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "copy-full-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 420,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "steps-stack-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 559,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "gutter-small-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 680,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "narrow-art-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 739,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "card-stack-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 760,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "footer-stack-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 820,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "setup-stack-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1000,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "hero-wide-min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1100,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      },
+      "help-split-min": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1200,
+          "unit": "px"
+        },
+        "$description": "Viewport media query in CSS."
+      }
+    },
+    "motion": {
+      "action": {
+        "$type": "duration",
+        "$value": {
+          "value": 160,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "character": {
+        "$type": "duration",
+        "$value": {
+          "value": 180,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "surface": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "disclosure": {
+        "$type": "duration",
+        "$value": {
+          "value": 250,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "path": {
+        "$type": "duration",
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "pulse": {
+        "$type": "duration",
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "idle": {
+        "$type": "duration",
+        "$value": {
+          "value": 3200,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "rail": {
+        "$type": "duration",
+        "$value": {
+          "value": 95000,
+          "unit": "ms"
+        },
+        "$description": "Declared CSS duration."
+      },
+      "spring": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ],
+        "$description": "Action lift and disclosure rotation."
+      }
+    },
+    "shadow": {
+      "action": {
+        "$type": "shadow",
+        "$value": {
+          "color": "{base.color.yellow}",
+          "offsetX": {
+            "value": 4,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Hard offset, no blur."
+      },
+      "hover": {
+        "$type": "shadow",
+        "$value": {
+          "color": "{base.color.ink}",
+          "offsetX": {
+            "value": 5,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 5,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Hard offset, no blur."
+      },
+      "pressed": {
+        "$type": "shadow",
+        "$value": {
+          "color": "{base.color.ink}",
+          "offsetX": {
+            "value": 1,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Hard offset, no blur."
+      },
+      "panel": {
+        "$type": "shadow",
+        "$value": {
+          "color": "{base.color.shadow}",
+          "offsetX": {
+            "value": 6,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 7,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Hard offset, no blur."
+      },
+      "toggle": {
+        "$type": "shadow",
+        "$value": {
+          "color": "{base.color.yellow}",
+          "offsetX": {
+            "value": 2,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Hard offset, no blur."
+      }
+    },
+    "type": {
+      "display-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 67.584,
+            "unit": "px"
+          },
+          "fontWeight": 800,
+          "lineHeight": 1.21,
+          "letterSpacing": {
+            "value": -2.36544,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport, 1280px stage. Tracking -0.035em in CSS."
+      },
+      "display-small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 36,
+            "unit": "px"
+          },
+          "fontWeight": 760,
+          "lineHeight": 0.98,
+          "letterSpacing": {
+            "value": -1.98,
+            "unit": "px"
+          }
+        },
+        "$description": "390px viewport. Tracking -0.055em in CSS."
+      },
+      "lead-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 24.32,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": -0.29184,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport. Tracking -0.012em in CSS."
+      },
+      "lead-small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 16,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.45,
+          "letterSpacing": {
+            "value": -0.192,
+            "unit": "px"
+          }
+        },
+        "$description": "390px viewport. Tracking -0.012em in CSS."
+      },
+      "section-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 59.44,
+            "unit": "px"
+          },
+          "fontWeight": 780,
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -2.6748,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport. Tracking -0.045em in CSS."
+      },
+      "section-small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 32.14,
+            "unit": "px"
+          },
+          "fontWeight": 780,
+          "lineHeight": 1,
+          "letterSpacing": {
+            "value": -1.4463,
+            "unit": "px"
+          }
+        },
+        "$description": "390px viewport. Tracking -0.045em in CSS."
+      },
+      "card-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 31,
+            "unit": "px"
+          },
+          "fontWeight": 740,
+          "lineHeight": 1.08,
+          "letterSpacing": {
+            "value": -1.085,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport. Tracking -0.035em in CSS."
+      },
+      "card-small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 27,
+            "unit": "px"
+          },
+          "fontWeight": 740,
+          "lineHeight": 1.08,
+          "letterSpacing": {
+            "value": -0.945,
+            "unit": "px"
+          }
+        },
+        "$description": "390px viewport. Tracking -0.035em in CSS."
+      },
+      "body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 15.5,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 0.0,
+            "unit": "px"
+          }
+        },
+        "$description": "Card paragraph. Tracking 0em in CSS."
+      },
+      "description": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "fontWeight": 400,
+          "lineHeight": 1.62,
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$description": "Long description. Tracking 0em in CSS."
+      },
+      "kicker": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 760,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 1.65,
+            "unit": "px"
+          }
+        },
+        "$description": "Uppercase. Tracking 0.15em in CSS."
+      },
+      "legend": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 11,
+            "unit": "px"
+          },
+          "fontWeight": 760,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": 1.76,
+            "unit": "px"
+          }
+        },
+        "$description": "Flow label. Tracking 0.16em in CSS."
+      },
+      "button-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 16.64,
+            "unit": "px"
+          },
+          "fontWeight": 680,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": -0.1664,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport. Tracking -0.01em in CSS."
+      },
+      "button-small": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 15,
+            "unit": "px"
+          },
+          "fontWeight": 680,
+          "lineHeight": 1.5,
+          "letterSpacing": {
+            "value": -0.15,
+            "unit": "px"
+          }
+        },
+        "$description": "390px viewport. Tracking -0.01em in CSS."
+      },
+      "question-wide": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{base.font.sans}",
+          "fontSize": {
+            "value": 31,
+            "unit": "px"
+          },
+          "fontWeight": 700,
+          "lineHeight": 1.08,
+          "letterSpacing": {
+            "value": -0.93,
+            "unit": "px"
+          }
+        },
+        "$description": "1440px viewport. Tracking -0.03em in CSS."
+      }
+    }
+  },
+  "component": {
+    "button": {
+      "fill": {
+        "$type": "color",
+        "$value": "{role.color.text}",
+        "$description": "Inferred mapping."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{role.color.inverse}",
+        "$description": "Inferred mapping."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{role.color.accent}",
+        "$description": "Inferred mapping."
+      },
+      "stroke": {
+        "$type": "color",
+        "$value": "{role.color.outline}",
+        "$description": "Inferred mapping."
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "{role.color.focus}",
+        "$description": "Inferred mapping."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{role.size.corner}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "pad-x": {
+        "$type": "dimension",
+        "$value": "{base.size.p22}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "pad-y": {
+        "$type": "dimension",
+        "$value": "{base.size.p15}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{base.size.p10}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "border": {
+        "$type": "dimension",
+        "$value": "{role.size.border}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "rest-shadow": {
+        "$type": "shadow",
+        "$value": "{role.shadow.action}",
+        "$description": "Normal or interactive state."
+      },
+      "hover-shadow": {
+        "$type": "shadow",
+        "$value": "{role.shadow.hover}",
+        "$description": "Normal or interactive state."
+      },
+      "press-shadow": {
+        "$type": "shadow",
+        "$value": "{role.shadow.pressed}",
+        "$description": "Normal or interactive state."
+      }
+    },
+    "card": {
+      "fill": {
+        "$type": "color",
+        "$value": "{role.color.surface}",
+        "$description": "Inferred mapping."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{role.color.body}",
+        "$description": "Inferred mapping."
+      },
+      "stroke": {
+        "$type": "color",
+        "$value": "{role.color.outline}",
+        "$description": "Inferred mapping."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{role.size.corner}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "border": {
+        "$type": "dimension",
+        "$value": "{role.size.border}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{base.size.p18}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "art-radius": {
+        "$type": "dimension",
+        "$value": "{base.size.p4}",
+        "$description": "Observed dimension. Button refers to hero."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{role.shadow.panel}",
+        "$description": "Normal or interactive state."
+      }
+    },
+    "badge": {
+      "text": {
+        "$type": "color",
+        "$value": "{role.color.numeral}",
+        "$description": "Inferred mapping."
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{base.size.p32}",
+        "$description": "Observed dimension. Button refers to hero."
+      }
+    },
+    "disclosure": {
+      "open": {
+        "$type": "color",
+        "$value": "{role.color.accent}",
+        "$description": "Inferred mapping."
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{base.size.p30}",
+        "$description": "Observed dimension. Button refers to hero."
+      }
+    }
+  }
+}

@@ -24,4 +24,4 @@ npx create-adsk@latest status
 
 To add a pack, append `--packs fde` to both update commands. Run `npx create-adsk@latest overlaps` to investigate conflicts. Keep company rules in `.cursor/rules/org-*/`. Use `--force-rules` only to deliberately reset stock rules.
 
-[Installation guide](https://github.com/rhyanvargas/agentic-development-starter-kit/blob/main/docs/using-adsk.md) · [FDE walkthrough](https://github.com/rhyanvargas/agentic-development-starter-kit/blob/main/docs/fde.md) · [Source and issues](https://github.com/rhyanvargas/agentic-development-starter-kit)
+[Installation guide](https://github.com/rhyanvargas/agentic-development-starter-kit/blob/main/docs/using-adsk.md) · [Design system](https://github.com/rhyanvargas/agentic-development-starter-kit/blob/main/docs/design-system.md) · [FDE walkthrough](https://github.com/rhyanvargas/agentic-development-starter-kit/blob/main/docs/fde.md) · [Source and issues](https://github.com/rhyanvargas/agentic-development-starter-kit)

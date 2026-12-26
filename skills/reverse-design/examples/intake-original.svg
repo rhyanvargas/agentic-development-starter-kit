@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 232" width="780" height="232" role="img" aria-labelledby="title desc">
+<title id="title">Request review</title><desc id="desc">Receive a request, review it, then decide.</desc>
+<style>svg{font-family:Arial,sans-serif}.canvas,.node{fill:white}.node{stroke:black}.edge{stroke:black;stroke-width:3}.marker{fill:black}.number{fill:white}.shade{fill:none}</style>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="arrow" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect class="canvas" width="780" height="232"/>
+<text x="30" y="49" font-size="28" font-weight="700">Request review</text>
+<g text-anchor="middle" font-weight="700" font-size="21">
+<g id="receive" transform="translate(30 80)"><rect class="shade" width="194" height="116"/><rect class="node" width="194" height="116"/><circle class="marker" cx="97" cy="34" r="17"/><text class="number" font-size="15" x="97" y="39">1</text><text x="97" y="89">Receive</text></g>
+<g id="review" transform="translate(293 80)"><rect class="shade" width="194" height="116"/><rect class="node" width="194" height="116"/><circle class="marker" cx="97" cy="34" r="17"/><text class="number" font-size="15" x="97" y="39">2</text><text x="97" y="89">Review</text></g>
+<g id="decide" transform="translate(556 80)"><rect class="shade" width="194" height="116"/><rect class="node" width="194" height="116"/><circle class="marker" cx="97" cy="34" r="17"/><text class="number" font-size="15" x="97" y="39">3</text><text x="97" y="89">Decide</text></g>
+</g>
+<path class="edge" data-from="receive" data-to="review" d="M236 138H282" marker-end="url(#tip)"/>
+<path class="edge" data-from="review" data-to="decide" d="M499 138H545" marker-end="url(#tip)"/>
+</svg>

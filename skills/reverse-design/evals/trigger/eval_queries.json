@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Use this URL to extract a color system and reusable typography tokens.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a multi-region database and document the failover plan.",
+    "should_trigger": false
+  },
+  {
+    "query": "I want to run the guided design brief.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write the release notes for our design token library.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you restyle this sales deck and matching one-pager without changing the figures?",
+    "should_trigger": true
+  },
+  {
+    "query": "Animate this existing SVG as a looping GIF without changing the design.",
+    "should_trigger": false
+  },
+  {
+    "query": "Turn this screenshot into a portable visual identity guide.",
+    "should_trigger": true
+  },
+  {
+    "query": "Update our AWS architecture diagram to show a second API gateway.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use the same design profile on this dashboard and the diagram in the handbook.",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a short customer success story in plain text.",
+    "should_trigger": false
+  },
+  {
+    "query": "Show our approval process as a visual story in a single flyer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Debug the API that stores profile photos.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check whether this redesigned deck still follows our saved palette and hierarchy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Give me an interview brief for an engineering lead.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which of my visual profiles fits this new-hire onboarding page?",
+    "should_trigger": true
+  },
+  {
+    "query": "Add input validation to a form without changing the layout.",
+    "should_trigger": false
+  },
+  {
+    "query": "Save this cream and ink style for the next project.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find and install a third-party design plugin.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the before and after UI for changes in typography and visual hierarchy.",
+    "should_trigger": true
+  },
+  {
+    "query": "Correct the grammar on slide three and keep the existing design.",
+    "should_trigger": false
+  }
+]

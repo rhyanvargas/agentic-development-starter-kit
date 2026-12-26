@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guided brief handoff before resolving delegated choices",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.2"
+    },
+    "job": {
+      "enum": [
+        "help",
+        "apply",
+        "create",
+        "compare",
+        "capture",
+        "both"
+      ]
+    },
+    "target": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    },
+    "communicationApproach": {
+      "enum": [
+        "visual_storytelling",
+        "direct",
+        "steps",
+        "comparison",
+        "exploration",
+        "preserve",
+        "delegate"
+      ]
+    },
+    "storyFocus": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "string"
+    },
+    "keep": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "job",
+    "target",
+    "audience",
+    "purpose",
+    "outputs",
+    "communicationApproach",
+    "storyFocus",
+    "profile",
+    "reference",
+    "scope",
+    "requirements",
+    "keep",
+    "instructions"
+  ]
+}

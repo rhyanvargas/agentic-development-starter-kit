@@ -93,6 +93,13 @@
         "prompt_default": false,
         "entry_ids": ["fde-kit"],
         "docs": "docs/fde.md"
+      },
+      {
+        "id": "design-system",
+        "description": "Capture a visual identity, apply it across formats and review each result.",
+        "prompt_default": false,
+        "entry_ids": ["reverse-design"],
+        "docs": "docs/design-system.md"
       }
     ]
   },
