@@ -5,6 +5,14 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.21.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.20.0...v0.21.0) (2026-12-27)
+
+
+### Added
+
+* **fde:** curate audience-cleared discovery evidence and test withdrawal ([#134](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/134)) ([30533d3](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/30533d36b8619072ad3c76a13360646ea19bf6eb))
+* **skills:** add the optional design-system pack and portable plugin ([#137](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/137)) ([c2ad8be](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/c2ad8bebb3432cc62407d0639b91f9b0092ff2c6))
+
 ## [0.20.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.19.4...v0.20.0) (2026-12-21)
 
 
