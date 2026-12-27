@@ -90,12 +90,12 @@ describe("opt-in packs on existing installs", () => {
     return { calls, opts };
   }
 
-  it("adds fde once and preserves other packs on refresh", async () => {
+  it.each([["fde", "fde-kit"], ["design-system", "reverse-design"]])("adds %s once and preserves other packs on refresh", async (packId, skill) => {
     const { calls, opts } = setup();
-    await runUpdate(opts);
-    const result = await runUpdate(opts);
-    expect(result.optionalPacks).toEqual(["engineering-methods", "fde"]);
-    expect(calls.filter(cmd => cmd.includes("fde-kit"))).toHaveLength(1);
+    await runUpdate({ ...opts, packsFlag: `${packId},${packId}` });
+    const result = await runUpdate({ ...opts, packsFlag: packId });
+    expect(result.optionalPacks).toEqual(["engineering-methods", packId]);
+    expect(calls.filter(cmd => cmd.includes(skill))).toHaveLength(1);
   });
 
   it("rejects unknown IDs before update and does not save a preview", async () => {

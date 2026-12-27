@@ -1,0 +1,139 @@
+{
+  "version": "2.2",
+  "pointsPerCheck": 5,
+  "minimumTotal": 90,
+  "minimumPerCategory": 15,
+  "categories": [
+    {
+      "name": "Brief and scope",
+      "checks": [
+        {
+          "id": "A1",
+          "test": "The artifact serves its audience, purpose and agreed communication approach. Compare the rendered flow with the plan.",
+          "critical": false
+        },
+        {
+          "id": "A2",
+          "test": "The correct inputs, mode and boundaries were used.",
+          "critical": true
+        },
+        {
+          "id": "A3",
+          "test": "The requested formats, quantities and editable elements are present.",
+          "critical": true
+        },
+        {
+          "id": "A4",
+          "test": "Every requested section or deliverable is accounted for.",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "name": "Accuracy and preservation",
+      "checks": [
+        {
+          "id": "B1",
+          "test": "Facts, numbers, formulas, labels and relationships match the baseline or approved changes.",
+          "critical": true
+        },
+        {
+          "id": "B2",
+          "test": "Protected content, behavior, notes, links and brand constraints are intact.",
+          "critical": true
+        },
+        {
+          "id": "B3",
+          "test": "Source claims and measurements are traceable. Estimates and proposals are separated.",
+          "critical": true
+        },
+        {
+          "id": "B4",
+          "test": "An explicit comparison shows only intended differences from the baseline.",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "name": "Profile fidelity",
+      "checks": [
+        {
+          "id": "C1",
+          "test": "Colors and contrast pairs use the selected roles or documented adaptations.",
+          "critical": false
+        },
+        {
+          "id": "C2",
+          "test": "Type, hierarchy and relative emphasis match the chosen direction.",
+          "critical": false
+        },
+        {
+          "id": "C3",
+          "test": "Spacing, alignment, surface treatment and shapes follow the profile.",
+          "critical": false
+        },
+        {
+          "id": "C4",
+          "test": "The signature composition or explanatory motif fits the medium without misleading decoration. Any generated profile name describes two visible traits and follows the naming rule.",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "name": "Use and accessibility",
+      "checks": [
+        {
+          "id": "D1",
+          "test": "Essential text and meaningful graphics are legible with adequate contrast.",
+          "critical": true
+        },
+        {
+          "id": "D2",
+          "test": "The rendered result has no clipping, obscured information, unintended overlap or broken wrapping.",
+          "critical": true
+        },
+        {
+          "id": "D3",
+          "test": "Reading order and non-color cues preserve meaning for the audience.",
+          "critical": false
+        },
+        {
+          "id": "D4",
+          "test": "The target-specific interaction, accessibility or static-equivalent checks pass.",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "name": "Technical delivery",
+      "checks": [
+        {
+          "id": "E1",
+          "test": "The actual file opens or application builds and the requested output works.",
+          "critical": true
+        },
+        {
+          "id": "E2",
+          "test": "Native structures, references and dependencies have been checked.",
+          "critical": false
+        },
+        {
+          "id": "E3",
+          "test": "The final version has been inspected under the agreed sizes or viewing conditions.",
+          "critical": true
+        },
+        {
+          "id": "E4",
+          "test": "The handoff identifies the version, scope, evidence, changes and limitations.",
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "conditionalReview": {
+    "when": "visual_storytelling",
+    "checks": "communication.json#/storyChecks",
+    "requireAll": true,
+    "additionalPoints": 0
+  }
+}

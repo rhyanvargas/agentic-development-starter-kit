@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Turn a request into a change | [First feature](../README.md#start-in-an-existing-project) | A spec with testable acceptance criteria |
 | Choose team defaults | [Profiles and packs](product/profiles-and-packs.md) | A saved project configuration |
+| Reuse a visual identity | [Design system](design-system.md) | A guided brief, reusable profiles and per-output checks |
 | Run a customer pilot | [FDE quick start](fde.md) and [pilot runbook](../skills/fde-kit/references/pilot-runbook.md) | A baseline, decision record and handoff |
 | Decide what to build | [Product discovery](product-value-loop.md) | Evidence and a prioritized outcome |
 | Diagnose a failure | [Engineering methods](engineering-methods.md) | A reproducer and regression test |

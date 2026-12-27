@@ -1,0 +1,24 @@
+{
+  "version":"2.2",
+  "field":"communicationApproach",
+  "label":"Communication Approach",
+  "question":"How should people get the message?",
+  "required":true,
+  "choices":[
+    {"id":"visual_storytelling","label":"Visual storytelling","description":"Follow a subject through a change, discovery or consequence.","example":"Show a request getting lost, then show how an owner makes the next step clear.","test":"Inspect the rendered story against V1 through V6."},
+    {"id":"direct","label":"Main point first","description":"Give the answer, then the evidence or next action.","example":"Lead with the owner’s name and when to expect a reply.","test":"The first meaningful view states the answer and readers can find its support."},
+    {"id":"steps","label":"Step-by-step guidance","description":"Help someone complete a task in the right order.","example":"Show how to submit a request, choose an owner and check its status.","test":"A walkthrough can reach the intended result without a missing step."},
+    {"id":"comparison","label":"Side-by-side comparison","description":"Make differences and tradeoffs easy to judge.","example":"Compare a shared inbox and an assigned queue against the same criteria.","test":"Options have comparable labels, scope, units and scales. Material tradeoffs remain visible."},
+    {"id":"exploration","label":"Guided exploration","description":"Offer a clear starting point and let people investigate.","example":"Start with the queue, then let readers inspect requests by owner.","test":"Readers can find the entry point, navigate alternatives and return to context."},
+    {"id":"preserve","label":"Keep the existing flow","description":"Document or preserve how the original communicates.","example":"Keep the current order and decision points while updating the typography.","test":"Compare entry points, reading order, meaning and actions with the source."},
+    {"id":"delegate","label":"Choose for me","description":"Let the agent pick and explain the best fit.","example":"The agent will use your audience, purpose and format to choose an approach.","test":"Resolve to one of the other choices before generation and record why."}
+  ],
+  "storyChecks":[
+    {"id":"V1","name":"Subject and stakes","test":"Point to the opening subject and the audience-relevant question, goal or tension. Can a reviewer name both?","failure":"A generic hero or unexplained headline."},
+    {"id":"V2","name":"Meaningful progression","test":"Identify the starting context, a change or revealing relationship, and its consequence. Name the visual cue connecting them. A single scene may carry all three.","failure":"The panels can be reordered without changing meaning and show no relevant relationship."},
+    {"id":"V3","name":"Visual contribution","test":"Name a specific relationship a picture, chart, placement or state makes apparent. Remove it mentally and identify which insight becomes harder to see.","failure":"Removing the image only changes the mood."},
+    {"id":"V4","name":"Hierarchy and continuity","test":"Trace the intended viewing path at delivery size. Check that the same subject, label or encoding anchors changes. Confirm the path survives reflow or export.","failure":"The audience must guess which item changed or where to look next."},
+    {"id":"V5","name":"Truth and resolution","test":"Match claims and visual encodings to evidence or clearly labeled illustrative material. Identify a supported takeaway or relevant next action.","failure":"The image implies an unsupported outcome, misleading scale or unrelated action."},
+    {"id":"V6","name":"Equivalent understanding","test":"Check that a caption, description or accessible reading order communicates the same relationship. Verify relevant keyboard, reduced-motion, static or print paths.","failure":"Essential information depends on motion, color, hovering or a missing caption."}
+  ]
+}

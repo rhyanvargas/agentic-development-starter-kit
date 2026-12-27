@@ -15,6 +15,7 @@ A **profile** sets the team's default skills and Cursor integration. A **pack** 
 
 | Trigger | Pack | Source |
 | --- | --- | --- |
+| A project needs consistent visuals across formats | [design-system](../design-system.md) | ADSK |
 | A customer pilot needs decisions, evidence and handoff | [fde](../fde.md) | ADSK |
 | The team needs interviews, research and prioritization | [product-value-loop](../product-value-loop.md) | Third-party |
 | A change needs test-driven development or systematic debugging | [engineering-methods](../engineering-methods.md) | Third-party |

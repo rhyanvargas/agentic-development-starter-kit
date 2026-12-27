@@ -17,7 +17,7 @@ npx create-adsk@latest status
 git status --short
 ```
 
-To add a pack while preserving your selection, see the [FDE example](fde.md#install-or-update). [Product discovery](product-value-loop.md) and [engineering methods](engineering-methods.md) are also available. Review the diff and check that project specs and organization rules are intact.
+To add a pack while preserving your selection, see the [FDE example](fde.md#install-or-update). [Visual design](design-system.md), [product discovery](product-value-loop.md) and [engineering methods](engineering-methods.md) are also available. Review the diff and check that project specs and organization rules are intact.
 
 ## 3. Investigate conflicts
 

@@ -1,0 +1,99 @@
+{
+  "version": "2.1",
+  "profiles": [
+    {
+      "id": "cream-paper-with-ink-illustrations",
+      "name": "Cream Paper with Ink Illustrations",
+      "version": "1.0",
+      "origin": "Measured homepage reference",
+      "fit": "Illustrated explanations and onboarding",
+      "guide": "cream-paper-with-ink-illustrations/style-guide.md",
+      "tokens": "cream-paper-with-ink-illustrations/cream-paper-with-ink-illustrations.tokens.json",
+      "preview": {
+        "canvas": "#F3F0E6",
+        "surface": "#FFFDF8",
+        "text": "#171713",
+        "secondary": "#62615A",
+        "accent": "#F3C842",
+        "onAccent": "#171713",
+        "line": "#171713",
+        "shadow": "#E8E4D9"
+      },
+      "font": "Geist",
+      "radius": 6,
+      "shadowOffset": [
+        6,
+        7
+      ],
+      "surface": "Cream Paper",
+      "detail": "Ink Illustrations",
+      "visualEvidence": [
+        "Paper canvas #F3F0E6",
+        "Dark outlined illustrations in the source hero and cards"
+      ]
+    },
+    {
+      "id": "white-canvas-with-teal-accents",
+      "name": "White Canvas with Teal Accents",
+      "version": "1.0",
+      "origin": "Original starter",
+      "fit": "Decisions, reports and print",
+      "guide": "white-canvas-with-teal-accents/style-guide.md",
+      "tokens": "white-canvas-with-teal-accents/white-canvas-with-teal-accents.tokens.json",
+      "preview": {
+        "canvas": "#FFFFFF",
+        "surface": "#F2F6F8",
+        "text": "#102B43",
+        "secondary": "#455A6B",
+        "accent": "#00665F",
+        "onAccent": "#FFFFFF",
+        "line": "#45677B",
+        "shadow": "#FFFFFF"
+      },
+      "font": "Arial",
+      "radius": 2,
+      "shadowOffset": [
+        0,
+        0
+      ],
+      "surface": "White Canvas",
+      "detail": "Teal Accents",
+      "visualEvidence": [
+        "Canvas #FFFFFF",
+        "Accent #00665F"
+      ]
+    },
+    {
+      "id": "navy-panels-with-cyan-accents",
+      "name": "Navy Panels with Cyan Accents",
+      "version": "1.0",
+      "origin": "Original starter",
+      "fit": "Technical demos and screen visuals",
+      "guide": "navy-panels-with-cyan-accents/style-guide.md",
+      "tokens": "navy-panels-with-cyan-accents/navy-panels-with-cyan-accents.tokens.json",
+      "preview": {
+        "canvas": "#101B2B",
+        "surface": "#1B2D43",
+        "text": "#F1F6FF",
+        "secondary": "#B9C9DC",
+        "accent": "#58DBEA",
+        "onAccent": "#0C2434",
+        "line": "#7D96B6",
+        "shadow": "#101B2B"
+      },
+      "font": "Arial",
+      "radius": 10,
+      "shadowOffset": [
+        0,
+        0
+      ],
+      "surface": "Navy Panels",
+      "detail": "Cyan Accents",
+      "visualEvidence": [
+        "Panels #1B2D43",
+        "Accent #58DBEA"
+      ]
+    }
+  ],
+  "namingRule": "Surface with Distinctive Feature"
+}

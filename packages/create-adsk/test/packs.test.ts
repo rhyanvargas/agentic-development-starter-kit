@@ -14,7 +14,7 @@ describe("optional packs (profile depth × methodology)", () => {
   it("lists the registered workflow packs", () => {
     const profiles = loadProfiles(snapshotRoot());
     const ids = listOptionalPackIds(profiles);
-    expect(ids).toEqual(["product-value-loop", "engineering-methods", "fde"]);
+    expect(ids).toEqual(["product-value-loop", "engineering-methods", "fde", "design-system"]);
     const eng = profiles.optional_packs.packs.find(
       (p) => p.id === "engineering-methods",
     );
@@ -22,16 +22,16 @@ describe("optional packs (profile depth × methodology)", () => {
     expect(eng?.docs).toBe("docs/engineering-methods.md");
   });
 
-  it("resolves fde only on opt-in and selects one first-party skill", () => {
+  it.each([["fde", "fde-kit"], ["design-system", "reverse-design"]])("resolves %s only on opt-in and selects one first-party skill", (packId, skill) => {
     const root = snapshotRoot();
     const profiles = loadProfiles(root);
-    const pack = profiles.optional_packs.packs.find((p) => p.id === "fde");
+    const pack = profiles.optional_packs.packs.find((p) => p.id === packId);
     expect(pack?.prompt_default).toBe(false);
-    expect(Object.values(profiles.profiles).flatMap((p) => p.skills)).not.toContain("fde-kit");
-    const ids = parsePackIdsFlag("fde", profiles);
-    expect(expandPackIdsToEntryIds(profiles, ids)).toEqual(["fde-kit"]);
-    const entry = findOptionalPack(loadRecommendedSkills(root), "fde-kit");
-    const cmd = `npx skills add ${profiles.kit_source} --skill fde-kit`;
+    expect(Object.values(profiles.profiles).flatMap((p) => p.skills)).not.toContain(skill);
+    const ids = parsePackIdsFlag(packId, profiles);
+    expect(expandPackIdsToEntryIds(profiles, ids)).toEqual([skill]);
+    const entry = findOptionalPack(loadRecommendedSkills(root), skill);
+    const cmd = `npx skills add ${profiles.kit_source} --skill ${skill}`;
     expect(entry?.install).toBe(`${cmd} -y`);
     expect(entry?.install_global).toBe(`${cmd} -g -y`);
   });
@@ -72,7 +72,7 @@ describe("optional packs (profile depth × methodology)", () => {
         { yes: true, withOptionalPacks: true, packs: undefined },
         profiles,
       ),
-    ).toEqual(["product-value-loop", "engineering-methods", "fde"]);
+    ).toEqual(["product-value-loop", "engineering-methods", "fde", "design-system"]);
     expect(
       resolvePackSelection(
         {

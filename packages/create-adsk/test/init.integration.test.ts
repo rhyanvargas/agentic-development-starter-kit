@@ -134,18 +134,18 @@ describe("init integration", () => {
 	});
 });
 
-it("checks first-party pack drift only for an opted-in project", async () => {
+it.each([["fde", "fde-kit"], ["design-system", "reverse-design"]])("checks %s pack drift only for an opted-in project", async (packId, skill) => {
 	const { runStatus } = await import("../src/status.js");
 	const { rmSync } = await import("node:fs");
 	const target = makeTempApp();
 	const calls: string[][] = [];
 	await runInit({
 		target, profile: "skills-only", yes: true, dryRun: false, scope: "project",
-		forceRules: false, withOptionalPacks: false, packsFlag: "fde",
+		forceRules: false, withOptionalPacks: false, packsFlag: packId,
 		snapshotRoot: snapshotRoot(), run: fakeSkillsRunner(calls),
 	});
-	expect(readConfig(target)?.optionalPacks).toEqual(["fde"]);
+	expect(readConfig(target)?.optionalPacks).toEqual([packId]);
 	expect(runStatus({ target }).drift).toEqual([]);
-	rmSync(join(target, ".agents", "skills", "fde-kit", "SKILL.md"));
-	expect(runStatus({ target }).drift).toEqual([expect.stringContaining("fde-kit")]);
+	rmSync(join(target, ".agents", "skills", skill, "SKILL.md"));
+	expect(runStatus({ target }).drift).toEqual([expect.stringContaining(skill)]);
 });

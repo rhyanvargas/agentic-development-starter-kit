@@ -1,0 +1,90 @@
+{
+  "artifact": "",
+  "revision": "",
+  "profile": "",
+  "reviewer": "",
+  "checks": {
+    "A1": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "A2": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "A3": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "A4": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "B1": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "B2": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "B3": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "B4": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "C1": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "C2": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "C3": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "C4": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "D1": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "D2": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "D3": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "D4": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "E1": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "E2": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "E3": {
+      "status": "unverified",
+      "evidence": ""
+    },
+    "E4": {
+      "status": "unverified",
+      "evidence": ""
+    }
+  },
+  "blockers": [],
+  "communicationApproach": ""
+}

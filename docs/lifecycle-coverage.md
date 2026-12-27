@@ -11,6 +11,7 @@ How The Agentic Development Starter Kit maps to enterprise product delivery stag
 | Prioritize | **Optional** | OST + opportunity assessment + `prioritization-advisor` |
 | Plan / organize | **Core** | First-party `spec-driven-workflow` + recommended `writing-plans`; product roadmaps via `roadmap-planning` / `product-strategy-session` |
 | Design (system) | **Core (delivery+)** | First-party `solution-architecture` (C4 views, ADRs, risks; `/design-architecture`); SDD plan gate for Large / ambiguous Medium |
+| Visual identity and storytelling | **Optional** | [design-system](design-system.md) via `reverse-design` |
 | Design (UI) | Optional | `frontend-design` (Anthropic) via recommended optional list |
 | Develop | **Core** | SDD implement + recommended TDD |
 | Test | **Core** | Recommended TDD + Cursor `testing` / `project-cmds` rules in consumer projects |

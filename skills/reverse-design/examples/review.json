@@ -1,0 +1,90 @@
+{
+  "artifact": "examples/white-canvas-with-teal-accents.svg",
+  "revision": "1",
+  "profile": "white-canvas-with-teal-accents 1.0",
+  "reviewer": "Single-agent self-review with Chromium and markup comparison",
+  "checks": {
+    "A1": {
+      "status": "pass",
+      "evidence": "Brief in examples/brief.md. For leadership the same decision path remains readable in one horizontal row."
+    },
+    "A2": {
+      "status": "pass",
+      "evidence": "Input examples/intake-original.svg and output examples/white-canvas-with-teal-accents.svg. Only the style block changed, confirmed by scripts/test.mjs."
+    },
+    "A3": {
+      "status": "pass",
+      "evidence": "The SVG opened in Chromium at 780 by 232. All seven visible text elements remain editable SVG text."
+    },
+    "A4": {
+      "status": "pass",
+      "evidence": "Receive, Review and Decide appear once and both connectors remain present in the final render."
+    },
+    "B1": {
+      "status": "pass",
+      "evidence": "The markup comparison retains all labels and both edge directions from receive to review to decide."
+    },
+    "B2": {
+      "status": "pass",
+      "evidence": "The title, desc, marker reference, identifiers, canvas size and coordinates are unchanged in the comparison."
+    },
+    "B3": {
+      "status": "pass",
+      "evidence": "The white canvas and teal accent correspond to references/profiles.json White Canvas with Teal Accents. The example is a proposed style transfer."
+    },
+    "B4": {
+      "status": "pass",
+      "evidence": "Removing the style block yields identical SVG markup in the original and output. Run node scripts/test.mjs."
+    },
+    "C1": {
+      "status": "pass",
+      "evidence": "Canvas #FFFFFF, panels #F2F6F8, text #102B43 and accent #00665F match the bundled profile."
+    },
+    "C2": {
+      "status": "pass",
+      "evidence": "Declared Arial with sans-serif fallback, heading 28px, node labels 21px and numbers 15px. Existing artwork scale retained for this fixed-size illustration."
+    },
+    "C3": {
+      "status": "pass",
+      "evidence": "Chromium computed node radius 2px. Original spacing remains intact. 2px outlines are retained for diagram visibility."
+    },
+    "C4": {
+      "status": "pass",
+      "evidence": "Three directly labeled steps, flat panels and teal step markers match the restrained decision-focused profile. The white canvas and teal accent match the name and the observed SVG fills."
+    },
+    "D1": {
+      "status": "pass",
+      "evidence": "Calculated sRGB contrast of label on node 13.33:1, white number on teal 6.85:1 and outline on panel 5.55:1."
+    },
+    "D2": {
+      "status": "pass",
+      "evidence": "At the specified 780 by 232 render, no clipping, overlap or cut-off arrowheads were visible."
+    },
+    "D3": {
+      "status": "pass",
+      "evidence": "Numbered nodes, arrowheads and the left-to-right order convey the sequence without color."
+    },
+    "D4": {
+      "status": "pass",
+      "evidence": "The SVG title and desc encode a static text equivalent of the three steps. No controls are needed."
+    },
+    "E1": {
+      "status": "pass",
+      "evidence": "Chromium opened the actual output SVG and displayed the complete diagram."
+    },
+    "E2": {
+      "status": "pass",
+      "evidence": "The two marker-end references still resolve to the tip marker. The output uses no external images or remote resources."
+    },
+    "E3": {
+      "status": "pass",
+      "evidence": "Reviewed the actual rendered white-canvas-with-teal-accents.svg at native 780 by 232 in Chromium. No print use or alternate sizes were requested."
+    },
+    "E4": {
+      "status": "pass",
+      "evidence": "The accompanying examples/brief.md identifies scope, revised file, test commands, color changes and limits of this example."
+    }
+  },
+  "blockers": [],
+  "communicationApproach": "preserve"
+}
