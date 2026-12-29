@@ -1,6 +1,8 @@
 # FDE Kit quick start
 
-Use the [pilot runbook](../skills/fde-kit/references/pilot-runbook.md) to choose a starting phase, initialize a record, compare results and hand off ownership. It ships inside the skill.
+Start with the decision blocking the team. Ask the agent to choose one CLARITY play and explain its first question. Keep the current project phase until the owner confirms a change. For example, if a new data source appears in Validate, run P05 before resuming the quality comparison.
+
+Use the existing approved tracker. Give each promise an owner and date. Record the result when evidence arrives. For an experiment, open the [pilot runbook](../skills/fde-kit/references/pilot-runbook.md). The offline Guide includes the same play prompts as the skill.
 
 ## Install or update
 
