@@ -14,7 +14,11 @@ owner role and the evidence that would change the recommendation.
 
 For customer conversations and follow-up, read `references/clarity.md` and
 `assets/clarity.json`. Select one play by situation. Confirm the actual phase
-separately. Keep optional engagement links outside the project record.
+separately. Use that play's ask, purpose, action and check to guide one step
+at a time. Offer the clarification only if needed. Adapt the deliverable with
+the recipient and ask what they can now do. Keep feedback distinct from results.
+Use the existing approved tracker when present. Never require a second log.
+Keep optional engagement links outside the project record.
 
 For P01 discovery evidence, audience clearance, corrections or withdrawals, use
 `references/knowledge-factory.md`. Pass only the approved retrieval output to the agent.
