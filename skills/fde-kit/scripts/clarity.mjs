@@ -12,10 +12,20 @@ export function renderGuide() {
     "Ask one useful question at a time. Confirm the phase independently. Recheck access at any phase.",
     ...guide.steps.map(s => "- **" + s.name + "** - " + s.ask),
     "", "### Choose by situation",
-    ...guide.plays.map(p => "- **" + p.id + " " + p.name + "** - " + p.situation
-      + ". Typical phase: " + p.phases.join(", ") + ". Leave: " + p.leave
-      + ". Optional procedure IDs: " + p.procedures.join(", ") + "."),
-    "", "Procedure IDs refer to an optional local library. Ask for the authorized reference if absent. Do not invent a checklist."
+    ...guide.plays.map(p => "- **" + p.situation + "** → " + p.id + " " + p.name),
+    "",
+    "Follow incident procedures first. Pause affected work for P05 if access is unclear. Keep the current phase until a human confirms a change.",
+    "Use an existing approved record. Link each promise to the conversation with an owner and date. Keep recipient feedback separate from measured results.",
+    "Procedure IDs refer to an optional local library. Ask for the authorized reference if absent. Do not invent a checklist.",
+    ...guide.plays.flatMap(p => [
+      "", "### " + p.id + " " + p.name, "",
+      "Typical phase: " + p.phases.join(", ") + ". Optional procedure IDs: " + p.procedures.join(", ") + ".", "",
+      "- **Ask** " + p.ask,
+      "- **Why** " + p.purpose,
+      "- **Try** " + p.action,
+      "- **Check** " + p.check,
+      "- **Leave** " + p.leave + ". Ask what the recipient can now decide or do."
+    ])
   ].join("\n");
 }
 
