@@ -23,7 +23,7 @@ npx create-adsk@latest update --packs fde
 
 Run `npx create-adsk@latest status` and review the Git diff. Status checks the skill marker. Confirm that `.agents/skills/fde-kit/references/pilot-runbook.md` is present. For [later updates](using-adsk.md#2-update-a-saved-profile), use the saved selection. If a selected skill is missing, reinstall it.
 
-**Offline edition** - Open `Pilot-Runbook.md` and run local commands from the included `fde-kit` directory.
+**Offline edition** - Start in `Guide.md` to choose a play. Open `Pilot-Runbook.md` for a timeboxed experiment. Run local commands from the included `fde-kit` directory.
 
 ## Choose a play
 
