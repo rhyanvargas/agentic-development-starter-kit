@@ -1,6 +1,8 @@
 # FDE Kit quick start
 
-Use the [pilot runbook](../skills/fde-kit/references/pilot-runbook.md) to choose a starting phase, initialize a record, compare results and hand off ownership. It ships inside the skill.
+Start with the decision blocking the team. Ask the agent to choose one CLARITY play and explain its first question. Keep the current project phase until the owner confirms a change. For example, if a new data source appears in Validate, run P05 before resuming the quality comparison.
+
+Use the existing approved tracker. Give each promise an owner and date. Record the result when evidence arrives. For an experiment, open the [pilot runbook](../skills/fde-kit/references/pilot-runbook.md). The offline Guide includes the same play prompts as the skill.
 
 ## Install or update
 
@@ -21,7 +23,7 @@ npx create-adsk@latest update --packs fde
 
 Run `npx create-adsk@latest status` and review the Git diff. Status checks the skill marker. Confirm that `.agents/skills/fde-kit/references/pilot-runbook.md` is present. For [later updates](using-adsk.md#2-update-a-saved-profile), use the saved selection. If a selected skill is missing, reinstall it.
 
-**Offline edition** - Open `Pilot-Runbook.md` and run local commands from the included `fde-kit` directory.
+**Offline edition** - Start in `Guide.md` to choose a play. Open `Pilot-Runbook.md` for a timeboxed experiment. Run local commands from the included `fde-kit` directory.
 
 ## Choose a play
 

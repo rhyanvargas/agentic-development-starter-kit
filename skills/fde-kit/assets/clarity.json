@@ -42,7 +42,11 @@
         "ARC-01",
         "RAG-01"
       ],
-      "leave": "Opportunity brief"
+      "leave": "Opportunity brief",
+      "ask": "Can you walk me through the last time you did this?",
+      "purpose": "Find where work stalls. If the answer is general, ask what they opened first.",
+      "action": "Sketch the steps with the user. Compare a routine case with an exception. Separate active work from waiting.",
+      "check": "The user confirms the obstacle and a reviewer agrees on the baseline measure and window. If the task is unclear, observe another example."
     },
     {
       "id": "P02",
@@ -59,7 +63,11 @@
         "AGT-03",
         "RAG-03"
       ],
-      "leave": "Decision brief"
+      "leave": "Decision brief",
+      "ask": "Which constraint would rule out an otherwise useful design?",
+      "purpose": "Surface hard limits. Ask what the team could do with existing tools.",
+      "action": "Trace one request from input to output. Compare the current workflow, a smaller fix and a build against the same limits.",
+      "check": "The reviewer can explain the trade-off and what would reverse it. Revisit P01 if the need is unclear. Test unresolved feasibility with P03."
     },
     {
       "id": "P03",
@@ -73,7 +81,11 @@
         "AGT-03",
         "RAG-03"
       ],
-      "leave": "Pilot summary"
+      "leave": "Pilot summary",
+      "ask": "Which assumption could make this pilot fail?",
+      "purpose": "Find the smallest test that could change the decision. Ask what should happen when it fails.",
+      "action": "Agree on a stop condition. Use approved inputs to try one normal path and one exception. Mark simulated dependencies.",
+      "check": "A second person can repeat both paths and explain the limits. Stop on unauthorized actions and return to P05."
     },
     {
       "id": "P04",
@@ -88,7 +100,11 @@
         "OPS-01",
         "AGT-05"
       ],
-      "leave": "Evaluation note"
+      "leave": "Evaluation note",
+      "ask": "Which mistake would make you pause the rollout?",
+      "purpose": "Define a blocking error before seeing results. Ask for an example that sounds right but would mislead someone.",
+      "action": "Have a reviewer label cases first. Compare both versions on the same sample and scoring rules. Count failures and timeouts.",
+      "check": "Each criterion has a result and owner. Hold on a blocker, missing labels or inconclusive evidence. Collect the missing cases before deciding."
     },
     {
       "id": "P05",
@@ -107,7 +123,11 @@
         "AGT-04",
         "AGT-02"
       ],
-      "leave": "Safeguards summary"
+      "leave": "Safeguards summary",
+      "ask": "Who may use this information or take this action today?",
+      "purpose": "Separate access to data from authority to act. Ask which step needs a human decision.",
+      "action": "Pause unapproved use. Map each restricted action to an enforcement point and reviewer. Test an allowed case and a denial in an authorized environment.",
+      "check": "The owner reviews the test evidence and records a disposition. Hold affected work while permission is unknown. Passing a test grants no access."
     },
     {
       "id": "P06",
@@ -123,7 +143,11 @@
         "OPS-05",
         "AGT-05"
       ],
-      "leave": "Recovery card"
+      "leave": "Recovery card",
+      "ask": "How would you know the service had recovered?",
+      "purpose": "Identify the user task that must work again. Ask who can restore it when the builder is away.",
+      "action": "Agree on a stop threshold. Have the receiving operator rehearse recovery in a safe environment and verify the user journey.",
+      "check": "The operator demonstrates recovery and accepts support. A failed drill keeps ownership with the current team and rollout on Hold. Return to Validate after rollback."
     },
     {
       "id": "P07",
@@ -136,7 +160,11 @@
         "ARC-05",
         "ARC-04"
       ],
-      "leave": "Onboarding card"
+      "leave": "Onboarding card",
+      "ask": "Which step would still require my help tomorrow?",
+      "purpose": "Find missing instructions. Ask what would make the workflow worth repeating.",
+      "action": "Let a second person use the instructions unaided, including recovery. Record where they needed help and revise that step together.",
+      "check": "The receiver demonstrates the task and recovery. Keep adoption pending until repeat use is observed. Rework the pattern if support effort rises."
     }
   ]
 }

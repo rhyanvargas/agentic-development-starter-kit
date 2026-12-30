@@ -91,6 +91,16 @@ test("portable pack matches the workflow and manifest", async t => {
   assert.ok(result.missing.includes("baseline"));
   const guide = readFileSync(join(out, "Guide.md"), "utf8");
   assert.ok(guide.includes("(Pilot-Runbook.md)"));
+  const installed = JSON.parse(readFileSync(join(offline, "assets/clarity.json"), "utf8"));
+  for (const play of installed.plays) {
+    const heading = "### " + play.id + " " + play.name;
+    assert.ok(guide.includes(heading), heading);
+    const section = guide.split(heading)[1].split("\n##")[0];
+    for (const field of ["ask", "purpose", "action", "check", "leave"]) {
+      assert.ok(play[field]?.trim() && section.includes(play[field]), play.id + " " + field);
+    }
+    for (const id of play.procedures) assert.ok(section.includes(id), id);
+  }
   assert.ok(guide.includes(renderGuide()));
   assert.ok(manifest.sha256["fde-kit/scripts/clarity.mjs"]);
   for (const phase of workflow.phases) {
