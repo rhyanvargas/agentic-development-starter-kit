@@ -5,6 +5,13 @@ All notable changes to **The Agentic Development Starter Kit (ADSK)** are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.22.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.21.0...v0.22.0) (2026-12-30)
+
+
+### Added
+
+* **fde:** guide seven CLARITY plays from one source ([#139](https://github.com/rhyanvargas/agentic-development-starter-kit/issues/139)) ([9012056](https://github.com/rhyanvargas/agentic-development-starter-kit/commit/9012056c0693babe0f7667a7851a1cf8bd04d4c8))
+
 ## [0.21.0](https://github.com/rhyanvargas/agentic-development-starter-kit/compare/v0.20.0...v0.21.0) (2026-12-27)
 
 
